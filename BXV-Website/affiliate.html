@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXV | Affiliate Program</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Affiliate page specific styles */
+        .affiliate-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .affiliate-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(0,207,255,0.1), rgba(138,63,252,0.1));
+            border-radius: 25px;
+            border: 1px solid var(--p);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .affiliate-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--p), var(--purple));
+        }
+        
+        .affiliate-title {
+            color: var(--p);
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .affiliate-subtitle {
+            color: #8a9ba8;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+        
+        /* Stats Overview */
+        .affiliate-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .affiliate-stat-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .affiliate-stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--p);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .affiliate-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--p), var(--purple));
+        }
+        
+        .affiliate-stat-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0,207,255,0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--p);
+            margin-bottom: 20px;
+        }
+        
+        .affiliate-stat-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+        
+        .affiliate-stat-label {
+            color: #8a9ba8;
+            font-size: 1rem;
+        }
+        
+        .affiliate-stat-change {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .change-up {
+            color: var(--success);
+        }
+        
+        .change-down {
+            color: var(--danger);
+        }
+        
+        /* Referral Code Section */
+        .referral-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        
+        .referral-title {
+            color: var(--p);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .referral-code-box {
+            background: rgba(0,0,0,0.3);
+            border: 2px dashed var(--p);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .referral-code {
+            font-family: monospace;
+            font-size: 2rem;
+            color: var(--p);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .referral-link {
+            font-size: 1.1rem;
+            color: #8a9ba8;
+            margin: 15px 0;
+            word-break: break-all;
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .copy-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            color: var(--p);
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .step-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .step-card:hover {
+            border-color: var(--p);
+            transform: translateY(-5px);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--p);
+            color: #001018;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            border: 3px solid var(--border);
+        }
+        
+        .step-card h3 {
+            color: var(--text);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .step-card p {
+            color: #8a9ba8;
+            line-height: 1.6;
+        }
+        
+        /* Commission Structure */
+        .commission-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+        }
+        
+        .commission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .tier-card {
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .tier-card.featured {
+            border: 2px solid var(--p);
+            transform: scale(1.05);
+        }
+        
+        .tier-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .tier-basic {
+            background: rgba(0,207,255,0.1);
+            color: var(--p);
+        }
+        
+        .tier-pro {
+            background: rgba(138,63,252,0.1);
+            color: var(--purple);
+        }
+        
+        .tier-elite {
+            background: linear-gradient(135deg, rgba(0,207,255,0.1), rgba(255,215,0,0.1));
+            color: #ffaa00;
+        }
+        
+        .tier-rate {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+        
+        .tier-requirements {
+            color: #8a9ba8;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        /* Leaderboard */
+        .leaderboard-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+        }
+        
+        .leaderboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .leaderboard-filters {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .leaderboard-table thead {
+            background: rgba(0,207,255,0.1);
+        }
+        
+        .leaderboard-table th {
+            padding: 18px;
+            text-align: left;
+            color: var(--p);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .leaderboard-table td {
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .leaderboard-table tbody tr:hover {
+            background: rgba(0,207,255,0.05);
+        }
+        
+        .leaderboard-rank {
+            width: 45px;
+            height: 45px;
+            background: var(--p);
+            color: #001018;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .rank-2 .leaderboard-rank {
+            background: silver;
+        }
+        
+        .rank-3 .leaderboard-rank {
+            background: #cd7f32;
+        }
+        
+        .user-avatar-small {
+            width: 40px;
+            height: 40px;
+            background: rgba(0,207,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--p);
+            margin-right: 10px;
+        }
+        
+        .user-info-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Referrals List */
+        .referrals-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+        }
+        
+        .referrals-list {
+            max-height: 500px;
+            overflow-y: auto;
+            margin-top: 30px;
+        }
+        
+        .referral-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s;
+        }
+        
+        .referral-item:hover {
+            background: rgba(0,207,255,0.05);
+        }
+        
+        .referral-item:last-child {
+            border-bottom: none;
+        }
+        
+        .referral-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .referral-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: rgba(255,170,0,0.1);
+            color: var(--warning);
+        }
+        
+        .status-active {
+            background: rgba(0,255,136,0.1);
+            color: var(--success);
+        }
+        
+        .status-inactive {
+            background: rgba(255,68,68,0.1);
+            color: var(--danger);
+        }
+        
+        /* Payouts */
+        .payouts-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+        }
+        
+        .payout-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--p);
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .payout-button {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        /* Promotional Materials */
+        .promo-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+        }
+        
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .promo-card {
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .promo-card:hover {
+            border-color: var(--p);
+            transform: translateY(-5px);
+        }
+        
+        .promo-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0,207,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--p);
+        }
+        
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8a9ba8;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .affiliate-container {
+                padding: 15px;
+            }
+            
+            .affiliate-header {
+                padding: 30px 20px;
+            }
+            
+            .affiliate-title {
+                font-size: 2.2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .affiliate-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .affiliate-stat-value {
+                font-size: 2.2rem;
+            }
+            
+            .referral-section,
+            .commission-section,
+            .leaderboard-section,
+            .referrals-section,
+            .payouts-section,
+            .promo-section {
+                padding: 25px;
+            }
+            
+            .referral-code {
+                font-size: 1.5rem;
+            }
+            
+            .copy-buttons {
+                flex-direction: column;
+            }
+            
+            .copy-buttons .btn {
+                width: 100%;
+            }
+            
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .commission-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tier-card.featured {
+                transform: none;
+            }
+            
+            .leaderboard-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .leaderboard-filters {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .leaderboard-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        /* Toast Container */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-vault" style="font-size: 32px; color: #00cfff;"></i>
+            <b>BXV AFFILIATE</b>
+        </div>
+        
+        <nav>
+            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="store.html"><i class="fas fa-store"></i> Store</a>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount" class="cart-badge" style="display: none;">0</span>
+            </a>
+            <div class="user-dropdown">
+                <a href="profile.html" class="user-name">
+                    <i class="fas fa-user-circle"></i> <span id="affiliateUsername">User</span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="activity-logs.html"><i class="fas fa-history"></i> Activity</a>
+                    <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Affiliate Container -->
+    <div class="affiliate-container">
+        <!-- Header -->
+        <div class="affiliate-header">
+            <h1 class="affiliate-title">
+                <i class="fas fa-coins"></i> BXV Affiliate Program
+            </h1>
+            <p class="affiliate-subtitle">
+                Earn unlimited commissions by referring customers to our premium digital marketplace.
+                Get up to 30% commission on every sale!
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="scrollToSection('referral')">
+                    <i class="fas fa-share-alt"></i> Get Your Link
+                </button>
+                <button class="btn" onclick="scrollToSection('how-it-works')">
+                    <i class="fas fa-graduation-cap"></i> Learn How
+                </button>
+                <button class="btn" onclick="scrollToSection('payouts')">
+                    <i class="fas fa-wallet"></i> View Earnings
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="affiliate-stats">
+            <div class="affiliate-stat-card">
+                <div class="affiliate-stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="affiliate-stat-value" id="totalReferrals">0</div>
+                <div class="affiliate-stat-label">Total Referrals</div>
+                <div class="affiliate-stat-change change-up">
+                    <i class="fas fa-arrow-up"></i> +5 this month
+                </div>
+            </div>
+            
+            <div class="affiliate-stat-card">
+                <div class="affiliate-stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="affiliate-stat-value" id="totalCommissions">$0.00</div>
+                <div class="affiliate-stat-label">Total Earnings</div>
+                <div class="affiliate-stat-change change-up">
+                    <i class="fas fa-arrow-up"></i> +$120.50 this month
+                </div>
+            </div>
+            
+            <div class="affiliate-stat-card">
+                <div class="affiliate-stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="affiliate-stat-value" id="leaderboardRank">#-</div>
+                <div class="affiliate-stat-label">Your Rank</div>
+                <div class="affiliate-stat-change change-up">
+                    <i class="fas fa-arrow-up"></i> Up 2 spots
+                </div>
+            </div>
+            
+            <div class="affiliate-stat-card">
+                <div class="affiliate-stat-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="affiliate-stat-value" id="availableBalance">$0.00</div>
+                <div class="affiliate-stat-label">Available Balance</div>
+                <div class="affiliate-stat-change">
+                    Ready to withdraw
+                </div>
+            </div>
+        </div>
+
+        <!-- Referral Code Section -->
+        <div class="referral-section" id="referral">
+            <h2 class="referral-title">
+                <i class="fas fa-link"></i> Your Referral Link
+            </h2>
+            <p style="color: #8a9ba8; max-width: 700px; margin: 0 auto;">
+                Share this link with friends and earn <strong style="color: var(--p);">20% commission</strong> on their first purchase!
+            </p>
+            
+            <div class="referral-code-box">
+                <div class="referral-code" id="referralCode">BXV-XXXX-XXXX</div>
+                <div class="referral-link" id="referralLink">
+                    https://bxv.store/register?ref=<span id="referralCodeText">BXV-XXXX-XXXX</span>
+                </div>
+                <p style="color: #8a9ba8; margin-top: 15px; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> You earn commissions on all purchases made by referred users
+                </p>
+            </div>
+            
+            <div class="copy-buttons">
+                <button class="btn btn-primary" onclick="copyReferralLink()">
+                    <i class="fas fa-copy"></i> Copy Referral Link
+                </button>
+                <button class="btn" onclick="shareOnSocial('twitter')">
+                    <i class="fab fa-twitter"></i> Share on Twitter
+                </button>
+                <button class="btn" onclick="shareOnSocial('whatsapp')">
+                    <i class="fab fa-whatsapp"></i> Share on WhatsApp
+                </button>
+                <button class="btn" onclick="shareOnSocial('telegram')">
+                    <i class="fab fa-telegram"></i> Share on Telegram
+                </button>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="how-it-works" id="how-it-works">
+            <h2 class="section-title">
+                <i class="fas fa-graduation-cap"></i> How It Works
+            </h2>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Share Your Link</h3>
+                    <p>
+                        Share your unique referral link with friends, on social media, or your website.
+                        You can also use our ready-made banners and promotional materials.
+                    </p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>They Sign Up</h3>
+                    <p>
+                        When someone clicks your link and creates an account, they become your referral.
+                        We track everything automatically - no manual work required.
+                    </p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>They Make Purchases</h3>
+                    <p>
+                        When your referrals make purchases on our platform, you earn commissions.
+                        There's no limit to how much you can earn!
+                    </p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Get Paid</h3>
+                    <p>
+                        Your commissions accumulate in your balance. Request payout anytime you reach the minimum amount.
+                        Multiple withdrawal methods available.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commission Structure -->
+        <div class="commission-section">
+            <h2 class="section-title">
+                <i class="fas fa-percentage"></i> Commission Structure
+            </h2>
+            
+            <div class="commission-grid">
+                <div class="tier-card">
+                    <div class="tier-badge tier-basic">BASIC TIER</div>
+                    <h3 style="color: var(--p); margin-bottom: 10px;">For Everyone</h3>
+                    <div class="tier-rate">20%</div>
+                    <p style="color: #8a9ba8;">Standard commission rate for all affiliates</p>
+                    <ul style="text-align: left; margin: 20px 0; color: #8a9ba8; padding-left: 20px;">
+                        <li>20% on first purchase</li>
+                        <li>15% on recurring purchases</li>
+                        <li>No minimum referrals</li>
+                    </ul>
+                    <div class="tier-requirements">
+                        Start earning immediately after signup
+                    </div>
+                </div>
+                
+                <div class="tier-card featured">
+                    <div class="tier-badge tier-pro">PRO TIER</div>
+                    <h3 style="color: var(--purple); margin-bottom: 10px;">Pro Affiliates</h3>
+                    <div class="tier-rate">25%</div>
+                    <p style="color: #8a9ba8;">Higher commissions for active affiliates</p>
+                    <ul style="text-align: left; margin: 20px 0; color: #8a9ba8; padding-left: 20px;">
+                        <li>25% on first purchase</li>
+                        <li>20% on recurring purchases</li>
+                        <li>+5% bonus on total sales</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <div class="tier-requirements">
+                        Requires 10+ successful referrals
+                    </div>
+                </div>
+                
+                <div class="tier-card">
+                    <div class="tier-badge tier-elite">ELITE TIER</div>
+                    <h3 style="color: #ffaa00; margin-bottom: 10px;">Top Performers</h3>
+                    <div class="tier-rate">30%</div>
+                    <p style="color: #8a9ba8;">Maximum earnings for top affiliates</p>
+                    <ul style="text-align: left; margin: 20px 0; color: #8a9ba8; padding-left: 20px;">
+                        <li>30% on first purchase</li>
+                        <li>25% on recurring purchases</li>
+                        <li>+10% bonus on total sales</li>
+                        <li>Dedicated account manager</li>
+                        <li>Early access to new products</li>
+                    </ul>
+                    <div class="tier-requirements">
+                        Requires 50+ successful referrals
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard-section">
+            <div class="leaderboard-header">
+                <h2 class="section-title" style="justify-content: flex-start; margin: 0;">
+                    <i class="fas fa-trophy"></i> Affiliate Leaderboard
+                </h2>
+                <div class="leaderboard-filters">
+                    <select id="leaderboardFilter" class="dark-input" style="width: 150px;" onchange="loadLeaderboard()">
+                        <option value="monthly">This Month</option>
+                        <option value="alltime">All Time</option>
+                        <option value="weekly">This Week</option>
+                    </select>
+                    <button class="btn btn-sm" onclick="loadLeaderboard()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div style="overflow-x: auto;">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">Rank</th>
+                            <th>Affiliate</th>
+                            <th style="text-align: right;">Referrals</th>
+                            <th style="text-align: right;">Earnings</th>
+                            <th style="text-align: center;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- Leaderboard will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="loadMoreLeaderboard()" id="loadMoreBtn">
+                    <i class="fas fa-chevron-down"></i> Load More
+                </button>
+            </div>
+        </div>
+
+        <!-- Your Referrals -->
+        <div class="referrals-section">
+            <h2 class="section-title" style="justify-content: flex-start; margin-bottom: 30px;">
+                <i class="fas fa-user-friends"></i> Your Referrals
+            </h2>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px;">
+                <button class="btn btn-sm" onclick="filterReferrals('all')" id="filterAll">
+                    All Referrals
+                </button>
+                <button class="btn btn-sm" onclick="filterReferrals('active')" id="filterActive">
+                    Active
+                </button>
+                <button class="btn btn-sm" onclick="filterReferrals('pending')" id="filterPending">
+                    Pending
+                </button>
+                <button class="btn btn-sm" onclick="exportReferrals()">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+            
+            <div class="referrals-list" id="referralsList">
+                <!-- Referrals will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Payouts -->
+        <div class="payouts-section" id="payouts">
+            <h2 class="section-title" style="justify-content: flex-start; margin-bottom: 30px;">
+                <i class="fas fa-wallet"></i> Payouts & Earnings
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div>
+                    <h3 style="color: var(--text); margin-bottom: 15px;">
+                        <i class="fas fa-money-bill-wave"></i> Available Balance
+                    </h3>
+                    <div class="payout-amount">
+                        <i class="fas fa-coins"></i>
+                        <span id="payoutBalance">$0.00</span>
+                    </div>
+                    <p style="color: #8a9ba8; margin-bottom: 20px;">
+                        Minimum withdrawal: $50.00<br>
+                        Next payout date: <span id="nextPayoutDate">1st of next month</span>
+                    </p>
+                    
+                    <button class="btn btn-primary payout-button" onclick="requestPayout()" id="payoutBtn" disabled>
+                        <i class="fas fa-credit-card"></i> Request Payout
+                    </button>
+                    
+                    <div style="margin-top: 25px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                        <h4 style="color: var(--p); margin-bottom: 10px;">
+                            <i class="fas fa-info-circle"></i> Payout Information
+                        </h4>
+                        <p style="color: #8a9ba8; font-size: 0.9rem;">
+                            Payouts are processed within 3-5 business days. Available methods: PayPal, Bank Transfer, Crypto.
+                        </p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="color: var(--text); margin-bottom: 15px;">
+                        <i class="fas fa-history"></i> Recent Payouts
+                    </h3>
+                    <div id="recentPayouts">
+                        <!-- Recent payouts will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promotional Materials -->
+        <div class="promo-section">
+            <h2 class="section-title" style="justify-content: flex-start; margin-bottom: 30px;">
+                <i class="fas fa-bullhorn"></i> Promotional Materials
+            </h2>
+            
+            <p style="color: #8a9ba8; margin-bottom: 30px;">
+                Use these materials to promote BXV and earn more commissions. Customize with your referral link.
+            </p>
+            
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <div class="promo-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3 style="color: var(--text); margin-bottom: 10px;">Banners</h3>
+                    <p style="color: #8a9ba8; margin-bottom: 20px;">
+                        Various size banners for websites and blogs
+                    </p>
+                    <button class="btn btn-sm" onclick="downloadPromo('banners')">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+                
+                <div class="promo-card">
+                    <div class="promo-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 style="color: var(--text); margin-bottom: 10px;">Email Templates</h3>
+                    <p style="color: #8a9ba8; margin-bottom: 20px;">
+                        Ready-to-use email templates for newsletters
+                    </p>
+                    <button class="btn btn-sm" onclick="downloadPromo('emails')">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+                
+                <div class="promo-card">
+                    <div class="promo-icon">
+                        <i class="fas fa-share-square"></i>
+                    </div>
+                    <h3 style="color: var(--text); margin-bottom: 10px;">Social Media Posts</h3>
+                    <p style="color: #8a9ba8; margin-bottom: 20px;">
+                        Pre-written posts for Twitter, Facebook, Instagram
+                    </p>
+                    <button class="btn btn-sm" onclick="downloadPromo('social')">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+                
+                <div class="promo-card">
+                    <div class="promo-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 style="color: var(--text); margin-bottom: 10px;">Video Assets</h3>
+                    <p style="color: #8a9ba8; margin-bottom: 20px;">
+                        Video clips and animations for promotions
+                    </p>
+                    <button class="btn btn-sm" onclick="downloadPromo('videos')">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script>
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            const loggedIn = localStorage.getItem('loggedIn');
+            const username = localStorage.getItem('username');
+            
+            if (!loggedIn || !username) {
+                showToast('Please login to access affiliate program', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+                return;
+            }
+            
+            // Load affiliate data
+            loadAffiliateData(username);
+            
+            // Update cart count
+            updateCartCount();
+        });
+        
+        // Load all affiliate data
+        function loadAffiliateData(username) {
+            // Update username
+            document.getElementById('affiliateUsername').textContent = username;
+            
+            // Load stats
+            loadAffiliateStats(username);
+            
+            // Load referral code
+            loadReferralCode(username);
+            
+            // Load leaderboard
+            loadLeaderboard();
+            
+            // Load referrals
+            loadReferrals(username);
+            
+            // Load payouts
+            loadPayouts(username);
+        }
+        
+        // Load affiliate statistics
+        function loadAffiliateStats(username) {
+            const affiliateData = JSON.parse(localStorage.getItem('affiliateData')) || {
+                leaderboard: [],
+                referrals: [],
+                payouts: []
+            };
+            
+            // Find user in leaderboard
+            const userStats = affiliateData.leaderboard.find(entry => entry.username === username) || {
+                referrals: 0,
+                commissions: 0,
+                rank: 'N/A'
+            };
+            
+            // Update stats
+            document.getElementById('totalReferrals').textContent = userStats.referrals || 0;
+            document.getElementById('totalCommissions').textContent = `$${(userStats.commissions || 0).toFixed(2)}`;
+            
+            // Calculate leaderboard rank
+            const sortedLeaderboard = [...affiliateData.leaderboard].sort((a, b) => b.referrals - a.referrals);
+            const userRank = sortedLeaderboard.findIndex(entry => entry.username === username) + 1;
+            document.getElementById('leaderboardRank').textContent = userRank > 0 ? `#${userRank}` : '#-';
+            
+            // Calculate available balance (commissions minus paid out)
+            const totalPayouts = affiliateData.payouts
+                .filter(p => p.username === username)
+                .reduce((sum, p) => sum + p.amount, 0);
+            const availableBalance = (userStats.commissions || 0) - totalPayouts;
+            document.getElementById('availableBalance').textContent = `$${availableBalance.toFixed(2)}`;
+            document.getElementById('payoutBalance').textContent = `$${availableBalance.toFixed(2)}`;
+            
+            // Enable/disable payout button
+            const payoutBtn = document.getElementById('payoutBtn');
+            if (availableBalance >= 50) {
+                payoutBtn.disabled = false;
+                payoutBtn.innerHTML = '<i class="fas fa-credit-card"></i> Request Payout ($' + availableBalance.toFixed(2) + ')';
+            }
+        }
+        
+        // Load referral code
+        function loadReferralCode(username) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.username === username);
+            
+            let referralCode;
+            if (user && user.referralCode) {
+                referralCode = user.referralCode;
+            } else {
+                // Generate referral code if not exists
+                referralCode = generateReferralCode(username);
+                if (user) {
+                    user.referralCode = referralCode;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+            }
+            
+            // Update display
+            document.getElementById('referralCode').textContent = referralCode;
+            document.getElementById('referralCodeText').textContent = referralCode;
+            
+            // Create full referral link
+            const baseUrl = window.location.origin.replace('affiliate.html', '');
+            const referralLink = `${baseUrl}register.html?ref=${referralCode}`;
+            document.getElementById('referralLink').textContent = referralLink;
+            document.getElementById('referralLink').dataset.fullLink = referralLink;
+        }
+        
+        // Load leaderboard
+        function loadLeaderboard() {
+            const filter = document.getElementById('leaderboardFilter').value;
+            const affiliateData = JSON.parse(localStorage.getItem('affiliateData')) || { leaderboard: [] };
+            
+            // If no data, create sample data
+            if (affiliateData.leaderboard.length === 0) {
+                affiliateData.leaderboard = generateSampleLeaderboard();
+                localStorage.setItem('affiliateData', JSON.stringify(affiliateData));
+            }
+            
+            let leaderboardData = [...affiliateData.leaderboard];
+            
+            // Apply filter (simplified - in real app would filter by date)
+            if (filter === 'monthly') {
+                // For demo, show all
+            } else if (filter === 'weekly') {
+                // For demo, show top 10
+                leaderboardData = leaderboardData.slice(0, 10);
+            }
+            
+            // Sort by referrals
+            leaderboardData.sort((a, b) => b.referrals - a.referrals);
+            
+            // Display leaderboard
+            const tbody = document.getElementById('leaderboardBody');
+            tbody.innerHTML = leaderboardData.slice(0, 10).map((entry, index) => `
+                <tr class="rank-${index + 1}">
+                    <td>
+                        <div class="leaderboard-rank">${index + 1}</div>
+                    </td>
+                    <td>
+                        <div class="user-info-cell">
+                            <div class="user-avatar-small">
+                                ${getInitials(entry.username)}
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">@${entry.username}</div>
+                                <div style="font-size: 0.8rem; color: #8a9ba8;">${entry.tier || 'Basic'} Tier</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="text-align: right; font-weight: 600;">${entry.referrals}</td>
+                    <td style="text-align: right; color: var(--p); font-weight: 600;">$${entry.commissions.toFixed(2)}</td>
+                    <td style="text-align: center;">
+                        <span class="referral-status status-active">Active</span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        // Load referrals
+        function loadReferrals(username) {
+            const affiliateData = JSON.parse(localStorage.getItem('affiliateData')) || { referrals: [] };
+            
+            // If no referrals, create sample data
+            if (affiliateData.referrals.length === 0) {
+                affiliateData.referrals = generateSampleReferrals(username);
+                localStorage.setItem('affiliateData', JSON.stringify(affiliateData));
+            }
+            
+            const userReferrals = affiliateData.referrals.filter(r => r.referrer === username);
+            const container = document.getElementById('referralsList');
+            
+            if (userReferrals.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-user-friends"></i>
+                        <h3>No Referrals Yet</h3>
+                        <p>Start sharing your referral link to earn commissions!</p>
+                        <button class="btn btn-primary" onclick="scrollToSection('referral')" style="margin-top: 15px;">
+                            <i class="fas fa-share-alt"></i> Get Your Link
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Show first 10 referrals
+            container.innerHTML = userReferrals.slice(0, 10).map(referral => `
+                <div class="referral-item">
+                    <div class="referral-user">
+                        <div class="user-avatar-small">
+                            ${getInitials(referral.username)}
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">@${referral.username}</div>
+                            <div style="font-size: 0.8rem; color: #8a9ba8;">
+                                Joined: ${formatDate(referral.joined)} • 
+                                Spent: $${referral.totalSpent.toFixed(2)}
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; color: var(--p);">
+                            Earned: $${referral.earned.toFixed(2)}
+                        </div>
+                        <div class="referral-status status-${referral.status}">
+                            ${referral.status.charAt(0).toUpperCase() + referral.status.slice(1)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Load payouts
+        function loadPayouts(username) {
+            const affiliateData = JSON.parse(localStorage.getItem('affiliateData')) || { payouts: [] };
+            const userPayouts = affiliateData.payouts.filter(p => p.username === username);
+            const container = document.getElementById('recentPayouts');
+            
+            if (userPayouts.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-wallet"></i>
+                        <p>No payout history yet</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Show recent payouts
+            container.innerHTML = userPayouts.slice(0, 5).map(payout => `
+                <div style="padding: 15px; border-bottom: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span style="font-weight: 600;">$${payout.amount.toFixed(2)}</span>
+                        <span style="color: var(--success); font-size: 0.9rem;">Paid</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #8a9ba8;">
+                        <span>${formatDate(payout.date)}</span>
+                        <span>${payout.method}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Copy referral link
+        function copyReferralLink() {
+            const referralLink = document.getElementById('referralLink').dataset.fullLink;
+            
+            navigator.clipboard.writeText(referralLink)
+                .then(() => {
+                    showToast('Referral link copied to clipboard!', 'success');
+                })
+                .catch(() => {
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = referralLink;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showToast('Referral link copied!', 'success');
+                });
+        }
+        
+        // Share on social media
+        function shareOnSocial(platform) {
+            const referralLink = document.getElementById('referralLink').dataset.fullLink;
+            const message = `Join BXV Digital Marketplace using my referral link and get premium digital services! ${referralLink}`;
+            
+            let shareUrl = '';
+            
+            switch(platform) {
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+                    break;
+                case 'telegram':
+                    shareUrl = `https://t.me/share/url?url=${encodeURIComponent(referralLink)}&text=${encodeURIComponent('Join BXV using my referral link!')}`;
+                    break;
+            }
+            
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+                showToast(`Opening ${platform}...`, 'info');
+            }
+        }
+        
+        // Filter referrals
+        function filterReferrals(filter) {
+            // Update active filter button
+            document.querySelectorAll('#referralsList').siblingElement.querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('btn-primary');
+            });
+            event.target.classList.add('btn-primary');
+            
+            // In a real app, this would filter the referrals list
+            showToast(`Showing ${filter} referrals`, 'info');
+        }
+        
+        // Export referrals
+        function exportReferrals() {
+            const username = localStorage.getItem('username');
+            const affiliateData = JSON.parse(localStorage.getItem('affiliateData')) || { referrals: [] };
+            const userReferrals = affiliateData.referrals.filter(r => r.referrer === username);
+            
+            const dataStr = JSON.stringify(userReferrals, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', `bxv-referrals-${username}.json`);
+            linkElement.click();
+            
+            showToast('Referrals exported successfully!', 'success');
+        }
+        
+        // Request payout
+        function requestPayout() {
+            const username = localStorage.getItem('username');
+            const affiliateData = JSON.parse(localStorage.getItem('affiliateData')) || { payouts: [] };
+            
+            // Calculate available balance
+            const userStats = affiliateData.leaderboard.find(entry => entry.username === username) || { commissions: 0 };
+            const totalPayouts = affiliateData.payouts
+                .filter(p => p.username === username)
+                .reduce((sum, p) => sum + p.amount, 0);
+            const availableBalance = (userStats.commissions || 0) - totalPayouts;
+            
+            if (availableBalance < 50) {
+                showToast('Minimum withdrawal amount is $50', 'error');
+                return;
+            }
+            
+            if (confirm(`Request payout of $${availableBalance.toFixed(2)}?`)) {
+                // Add payout request
+                affiliateData.payouts.push({
+                    username: username,
+                    amount: availableBalance,
+                    date: new Date().toISOString(),
+                    method: 'PayPal',
+                    status: 'pending'
+                });
+                
+                localStorage.setItem('affiliateData', JSON.stringify(affiliateData));
+                
+                // Update UI
+                loadAffiliateStats(username);
+                loadPayouts(username);
+                
+                showToast('Payout request submitted! You will receive payment within 3-5 business days.', 'success');
+            }
+        }
+        
+        // Download promotional materials
+        function downloadPromo(type) {
+            showToast(`Downloading ${type} promotional materials...`, 'info');
+            // In a real app, this would trigger actual file downloads
+        }
+        
+        // Load more leaderboard entries
+        function loadMoreLeaderboard() {
+            showToast('Loading more affiliates...', 'info');
+            // In a real app, this would load paginated data
+        }
+        
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Update cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = document.getElementById('cartCount');
+            
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+                cartCount.style.display = cart.length > 0 ? 'flex' : 'none';
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userName');
+            
+            showToast('Logged out successfully', 'info');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+        
+        // Helper functions
+        function generateReferralCode(username) {
+            const prefix = username.substring(0, 3).toUpperCase();
+            const random = Math.random().toString(36).substring(2, 6).toUpperCase();
+            return `BXV-${prefix}-${random}`;
+        }
+        
+        function getInitials(name) {
+            return name
+                .split(' ')
+                .map(part => part[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+        
+        function generateSampleLeaderboard() {
+            return [
+                { username: 'pro_gamer', referrals: 42, commissions: 4200, tier: 'Elite' },
+                { username: 'digital_ninja', referrals: 35, commissions: 3500, tier: 'Pro' },
+                { username: 'tech_wizard', referrals: 28, commissions: 2800, tier: 'Pro' },
+                { username: 'crypto_king', referrals: 25, commissions: 2500, tier: 'Pro' },
+                { username: 'vip_member', referrals: 22, commissions: 2200, tier: 'Pro' },
+                { username: 'alpha_trader', referrals: 18, commissions: 1800, tier: 'Basic' },
+                { username: 'cyber_agent', referrals: 15, commissions: 1500, tier: 'Basic' },
+                { username: 'market_master', referrals: 12, commissions: 1200, tier: 'Basic' },
+                { username: 'digital_nomad', referrals: 10, commissions: 1000, tier: 'Basic' },
+                { username: 'tech_enthusiast', referrals: 8, commissions: 800, tier: 'Basic' }
+            ];
+        }
+        
+        function generateSampleReferrals(username) {
+            return [
+                { referrer: username, username: 'new_user1', joined: new Date(Date.now() - 86400000).toISOString(), totalSpent: 249.99, earned: 49.99, status: 'active' },
+                { referrer: username, username: 'new_user2', joined: new Date(Date.now() - 172800000).toISOString(), totalSpent: 99.99, earned: 19.99, status: 'active' },
+                { referrer: username, username: 'new_user3', joined: new Date(Date.now() - 259200000).toISOString(), totalSpent: 149.99, earned: 29.99, status: 'pending' },
+                { referrer: username, username: 'new_user4', joined: new Date(Date.now() - 345600000).toISOString(), totalSpent: 0, earned: 0, status: 'inactive' },
+                { referrer: username, username: 'new_user5', joined: new Date(Date.now() - 432000000).toISOString(), totalSpent: 499.99, earned: 99.99, status: 'active' }
+            ];
+        }
+        
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            // Remove existing toasts
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.getElementById('toastContainer').appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

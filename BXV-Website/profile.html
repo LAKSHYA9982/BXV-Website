@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXV | User Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Profile page specific styles */
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .profile-header {
+            margin-bottom: 40px;
+        }
+        
+        .profile-title {
+            color: var(--p);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .profile-subtitle {
+            color: #8a9ba8;
+            font-size: 1.1rem;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Profile Sidebar */
+        .profile-sidebar {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            height: fit-content;
+        }
+        
+        .user-avatar {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .avatar-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--p), var(--purple));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #001018;
+            border: 5px solid var(--border);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .avatar-upload {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--p);
+            color: #001018;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid var(--border);
+        }
+        
+        .user-name {
+            font-size: 1.8rem;
+            color: var(--text);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        
+        .user-role {
+            color: var(--p);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--p);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #8a9ba8;
+        }
+        
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .menu-item {
+            padding: 12px 15px;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+        }
+        
+        .menu-item:hover {
+            background: rgba(0, 207, 255, 0.1);
+            color: var(--p);
+        }
+        
+        .menu-item.active {
+            background: var(--p);
+            color: #001018;
+            font-weight: 600;
+        }
+        
+        /* Profile Content */
+        .profile-content {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .tab-header h3 {
+            color: var(--p);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Edit Profile Form */
+        .form-section {
+            margin-bottom: 40px;
+        }
+        
+        .form-section h4 {
+            color: var(--text);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(5, 11, 16, 0.8);
+            border: 1px solid var(--border);
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--p);
+            box-shadow: 0 0 0 3px rgba(0, 207, 255, 0.1);
+        }
+        
+        .form-control:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* Security Settings */
+        .security-item {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        
+        .security-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .security-header h5 {
+            color: var(--text);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .security-status {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-enabled {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .status-disabled {
+            background: rgba(255, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+        
+        .security-desc {
+            color: #8a9ba8;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Connected Devices */
+        .devices-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .device-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            gap: 15px;
+        }
+        
+        .device-item:last-child {
+            border-bottom: none;
+        }
+        
+        .device-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 207, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--p);
+        }
+        
+        .device-info {
+            flex: 1;
+        }
+        
+        .device-name {
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .device-details {
+            color: #8a9ba8;
+            font-size: 0.85rem;
+        }
+        
+        .current-device {
+            background: rgba(0, 207, 255, 0.05);
+            border-left: 3px solid var(--p);
+        }
+        
+        /* Danger Zone */
+        .danger-zone {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        
+        .danger-header {
+            color: var(--danger);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .danger-description {
+            color: #ff9999;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .danger-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        /* Verification Badge */
+        .verification-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .verified {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .unverified {
+            background: rgba(255, 170, 0, 0.1);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+        
+        /* Toast Container */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 4000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: var(--card);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            border: 2px solid var(--p);
+            overflow: hidden;
+            animation: modalSlideUp 0.3s ease;
+        }
+        
+        @keyframes modalSlideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: var(--p);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--p);
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .modal-close:hover {
+            background: rgba(0, 207, 255, 0.1);
+        }
+        
+        .modal-body {
+            padding: 25px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 15px;
+            }
+            
+            .profile-title {
+                font-size: 2rem;
+            }
+            
+            .avatar-container {
+                width: 120px;
+                height: 120px;
+                font-size: 3rem;
+            }
+            
+            .user-name {
+                font-size: 1.5rem;
+            }
+            
+            .profile-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .profile-content {
+                padding: 20px;
+            }
+            
+            .danger-actions {
+                flex-direction: column;
+            }
+            
+            .danger-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-vault" style="font-size: 32px; color: #00cfff;"></i>
+            <b>BXV PROFILE</b>
+        </div>
+        
+        <nav>
+            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="store.html"><i class="fas fa-store"></i> Store</a>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount" class="cart-badge" style="display: none;">0</span>
+            </a>
+            <div class="user-dropdown">
+                <a href="profile.html" class="user-name">
+                    <i class="fas fa-user-circle"></i> <span id="profileUsername">User</span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a href="affiliate.html"><i class="fas fa-coins"></i> Affiliate</a>
+                    <a href="activity-logs.html"><i class="fas fa-history"></i> Activity</a>
+                    <a href="backup.html"><i class="fas fa-save"></i> Backup</a>
+                    <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <h1 class="profile-title">
+                <i class="fas fa-user-cog"></i> Profile Settings
+            </h1>
+            <p class="profile-subtitle">
+                Manage your account, security, and personal information
+            </p>
+        </div>
+
+        <!-- Profile Grid -->
+        <div class="profile-grid">
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar">
+                <!-- User Avatar -->
+                <div class="user-avatar">
+                    <div class="avatar-container" id="avatarContainer">
+                        <span id="avatarInitials">U</span>
+                        <div class="avatar-upload" onclick="openAvatarUpload()">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                    <h2 class="user-name" id="profileFullName">User Name</h2>
+                    <div class="user-role" id="profileRole">Member</div>
+                    <div class="verification-badge" id="verificationBadge">
+                        <i class="fas fa-shield-check"></i>
+                        <span id="verificationStatus">Verified</span>
+                    </div>
+                </div>
+
+                <!-- Profile Stats -->
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="profileOrders">0</span>
+                        <span class="stat-label">Orders</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="profileCoins">0</span>
+                        <span class="stat-label">Coins</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="profileReferrals">0</span>
+                        <span class="stat-label">Referrals</span>
+                    </div>
+                </div>
+
+                <!-- Sidebar Menu -->
+                <div class="sidebar-menu">
+                    <a href="#" class="menu-item active" onclick="switchTab('profile')">
+                        <i class="fas fa-user-edit"></i>
+                        <span>Edit Profile</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="switchTab('security')">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="switchTab('notifications')">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                        <span class="cart-badge" id="notificationCount" style="margin-left: auto; display: none;">0</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="switchTab('privacy')">
+                        <i class="fas fa-lock"></i>
+                        <span>Privacy</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="switchTab('devices')">
+                        <i class="fas fa-desktop"></i>
+                        <span>Connected Devices</span>
+                    </a>
+                    <a href="#" class="menu-item" onclick="switchTab('preferences')">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Preferences</span>
+                    </a>
+                </div>
+
+                <!-- Account Created -->
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border);">
+                    <p style="text-align: center; color: #8a9ba8; font-size: 0.9rem;">
+                        <i class="fas fa-calendar-alt"></i>
+                        Member since <span id="memberSince">2024</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="profile-content">
+                <!-- Edit Profile Tab -->
+                <div id="profile-tab" class="tab-content active">
+                    <div class="tab-header">
+                        <h3><i class="fas fa-user-edit"></i> Personal Information</h3>
+                    </div>
+
+                    <!-- Basic Information -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-id-card"></i> Basic Information</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" id="firstName" class="form-control" placeholder="Enter first name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" id="lastName" class="form-control" placeholder="Enter last name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" id="username" class="form-control" placeholder="Choose a username" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 000-0000">
+                        </div>
+                    </div>
+
+                    <!-- Location Information -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Country</label>
+                                <select id="country" class="form-control">
+                                    <option value="">Select Country</option>
+                                    <option value="US">United States</option>
+                                    <option value="IN">India</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Timezone</label>
+                                <select id="timezone" class="form-control">
+                                    <option value="">Select Timezone</option>
+                                    <option value="UTC">UTC</option>
+                                    <option value="EST">Eastern Time (EST)</option>
+                                    <option value="PST">Pacific Time (PST)</option>
+                                    <option value="IST">India Standard Time (IST)</option>
+                                    <option value="GMT">Greenwich Mean Time (GMT)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Bio / About Me</label>
+                            <textarea id="bio" class="form-control" rows="4" placeholder="Tell us about yourself..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Save Button -->
+                    <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                        <button class="btn" onclick="resetForm()">Reset</button>
+                        <button class="btn btn-primary" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security Tab -->
+                <div id="security-tab" class="tab-content">
+                    <div class="tab-header">
+                        <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                    </div>
+
+                    <!-- Password Change -->
+                    <div class="security-item">
+                        <div class="security-header">
+                            <h5><i class="fas fa-key"></i> Password</h5>
+                            <span class="security-status status-enabled">Enabled</span>
+                        </div>
+                        <p class="security-desc">
+                            Change your password to keep your account secure. Use a strong password with letters, numbers, and symbols.
+                        </p>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Current Password</label>
+                                <input type="password" id="currentPassword" class="form-control" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">New Password</label>
+                                <input type="password" id="newPassword" class="form-control" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm new password">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="changePassword()">
+                            <i class="fas fa-sync-alt"></i> Change Password
+                        </button>
+                    </div>
+
+                    <!-- Two-Factor Authentication -->
+                    <div class="security-item">
+                        <div class="security-header">
+                            <h5><i class="fas fa-mobile-alt"></i> Two-Factor Authentication</h5>
+                            <span class="security-status" id="twoFactorStatus">Disabled</span>
+                        </div>
+                        <p class="security-desc">
+                            Add an extra layer of security to your account by enabling two-factor authentication.
+                        </p>
+                        <button class="btn" onclick="enableTwoFactor()" id="twoFactorBtn">
+                            <i class="fas fa-qrcode"></i> Enable 2FA
+                        </button>
+                    </div>
+
+                    <!-- Session Management -->
+                    <div class="security-item">
+                        <div class="security-header">
+                            <h5><i class="fas fa-user-clock"></i> Active Sessions</h5>
+                        </div>
+                        <p class="security-desc">
+                            Manage your active login sessions. You can log out from devices you don't recognize.
+                        </p>
+                        <button class="btn" onclick="viewActiveSessions()">
+                            <i class="fas fa-eye"></i> View All Sessions
+                        </button>
+                        <button class="btn btn-danger" onclick="logoutAllSessions()">
+                            <i class="fas fa-sign-out-alt"></i> Logout All Sessions
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div id="notifications-tab" class="tab-content">
+                    <div class="tab-header">
+                        <h3><i class="fas fa-bell"></i> Notification Preferences</h3>
+                    </div>
+
+                    <div class="security-item">
+                        <div class="security-header">
+                            <h5><i class="fas fa-shopping-cart"></i> Order Updates</h5>
+                            <label class="switch">
+                                <input type="checkbox" id="orderNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <p class="security-desc">
+                            Receive notifications about your order status, shipping updates, and delivery information.
+                        </p>
+                    </div>
+
+                    <div class="security-item">
+                        <div class="security-header">
+                            <h5><i class="fas fa-tag"></i> Promotional Offers</h5>
+                            <label class="switch">
+                                <input type="checkbox" id="promoNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <p class="security-desc">
+                            Get notified about special offers, discounts, and new product launches.
+                        </p>
+                    </div>
+
+                    <div class="security-item">
+                        <div class="security-header">
+                            <h5><i class="fas fa-coins"></i> Affiliate Updates</h5>
+                            <label class="switch">
+                                <input type="checkbox" id="affiliateNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <p class="security-desc">
+                            Receive updates about your referral earnings, leaderboard rankings, and affiliate rewards.
+                        </p>
+                    </div>
+
+                    <div class="security-item">
+                        <div class="security-header">
+                            <h5><i class="fas fa-shield-alt"></i> Security Alerts</h5>
+                            <label class="switch">
+                                <input type="checkbox" id="securityNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <p class="security-desc">
+                            Get notified about important security events like new logins, password changes, and suspicious activity.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="saveNotificationSettings()" style="margin-top: 20px;">
+                        <i class="fas fa-save"></i> Save Notification Settings
+                    </button>
+                </div>
+
+                <!-- Connected Devices Tab -->
+                <div id="devices-tab" class="tab-content">
+                    <div class="tab-header">
+                        <h3><i class="fas fa-desktop"></i> Connected Devices</h3>
+                    </div>
+
+                    <div class="devices-list" id="devicesList">
+                        <!-- Devices will be loaded here -->
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                        <h4 style="color: var(--p); margin-bottom: 10px;"><i class="fas fa-info-circle"></i> Information</h4>
+                        <p style="color: #8a9ba8; font-size: 0.9rem;">
+                            This shows all devices where you're currently logged in. You can log out from any device you don't recognize.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="danger-zone">
+                    <h3 class="danger-header"><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+                    <p class="danger-description">
+                        These actions are irreversible. Please proceed with caution.
+                    </p>
+                    <div class="danger-actions">
+                        <button class="btn btn-danger" onclick="deleteAccount()">
+                            <i class="fas fa-user-slash"></i> Delete Account
+                        </button>
+                        <button class="btn btn-danger" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i> Clear All Data
+                        </button>
+                        <button class="btn btn-warning" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Avatar Upload Modal -->
+    <div id="avatarModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-camera"></i> Change Profile Picture</h3>
+                <button class="modal-close" onclick="closeAvatarModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div class="avatar-container" style="width: 200px; height: 200px; margin: 0 auto 20px;">
+                        <span id="modalAvatarInitials">U</span>
+                        <img id="avatarPreview" style="display: none;">
+                    </div>
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                    <button class="btn" onclick="document.getElementById('avatarInput').click()">
+                        <i class="fas fa-upload"></i> Choose Image
+                    </button>
+                </div>
+                <div style="color: #8a9ba8; text-align: center; font-size: 0.9rem;">
+                    <p>Upload a JPG, PNG, or GIF image (max 5MB)</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeAvatarModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveAvatar()">
+                    <i class="fas fa-save"></i> Save Avatar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            const loggedIn = localStorage.getItem('loggedIn');
+            const username = localStorage.getItem('username');
+            
+            if (!loggedIn || !username) {
+                showToast('Please login to access profile', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+                return;
+            }
+            
+            // Load profile data
+            loadProfileData(username);
+            
+            // Load notification count
+            updateNotificationCount();
+            
+            // Load connected devices
+            loadConnectedDevices();
+        });
+        
+        // Load profile data
+        function loadProfileData(username) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.username === username);
+            
+            if (user) {
+                // Update sidebar info
+                document.getElementById('profileUsername').textContent = username;
+                document.getElementById('profileFullName').textContent = 
+                    user.fullName || user.firstName + ' ' + user.lastName || username;
+                document.getElementById('profileRole').textContent = 
+                    user.role === 'admin' ? 'Administrator' : 'Premium Member';
+                
+                // Update avatar initials
+                const initials = getInitials(user.fullName || user.firstName || username);
+                document.getElementById('avatarInitials').textContent = initials;
+                document.getElementById('modalAvatarInitials').textContent = initials;
+                
+                // Update verification status
+                const verificationBadge = document.getElementById('verificationBadge');
+                const verificationStatus = document.getElementById('verificationStatus');
+                if (user.verified) {
+                    verificationBadge.className = 'verification-badge verified';
+                    verificationStatus.textContent = 'Verified Account';
+                } else {
+                    verificationBadge.className = 'verification-badge unverified';
+                    verificationStatus.textContent = 'Not Verified';
+                }
+                
+                // Update stats
+                updateProfileStats(username);
+                
+                // Update member since
+                if (user.joined) {
+                    const joinDate = new Date(user.joined);
+                    document.getElementById('memberSince').textContent = joinDate.getFullYear();
+                }
+                
+                // Load form data
+                loadFormData(user);
+            }
+        }
+        
+        // Update profile statistics
+        function updateProfileStats(username) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.username === username);
+            
+            if (user) {
+                // Coin balance
+                document.getElementById('profileCoins').textContent = user.coins || 0;
+                
+                // Total orders
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                const userOrders = orders.filter(order => order.username === username);
+                document.getElementById('profileOrders').textContent = userOrders.length;
+                
+                // Total referrals
+                const affiliateData = JSON.parse(localStorage.getItem('affiliateData')) || { leaderboard: [] };
+                const userReferrals = affiliateData.leaderboard.find(entry => entry.username === username);
+                document.getElementById('profileReferrals').textContent = userReferrals ? userReferrals.referrals : 0;
+            }
+        }
+        
+        // Load form data
+        function loadFormData(user) {
+            // Basic information
+            document.getElementById('firstName').value = user.firstName || '';
+            document.getElementById('lastName').value = user.lastName || '';
+            document.getElementById('username').value = user.username || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('phone').value = user.phone || '';
+            
+            // Location
+            document.getElementById('country').value = user.country || '';
+            document.getElementById('timezone').value = user.timezone || '';
+            document.getElementById('bio').value = user.bio || '';
+            
+            // Load notification settings
+            const notificationSettings = JSON.parse(localStorage.getItem('notificationSettings')) || {
+                orderNotifications: true,
+                promoNotifications: true,
+                affiliateNotifications: true,
+                securityNotifications: true
+            };
+            
+            document.getElementById('orderNotifications').checked = notificationSettings.orderNotifications;
+            document.getElementById('promoNotifications').checked = notificationSettings.promoNotifications;
+            document.getElementById('affiliateNotifications').checked = notificationSettings.affiliateNotifications;
+            document.getElementById('securityNotifications').checked = notificationSettings.securityNotifications;
+            
+            // Two-factor status
+            const twoFactorEnabled = localStorage.getItem('twoFactorEnabled') === 'true';
+            const twoFactorStatus = document.getElementById('twoFactorStatus');
+            const twoFactorBtn = document.getElementById('twoFactorBtn');
+            
+            if (twoFactorEnabled) {
+                twoFactorStatus.textContent = 'Enabled';
+                twoFactorStatus.className = 'security-status status-enabled';
+                twoFactorBtn.innerHTML = '<i class="fas fa-qrcode"></i> Disable 2FA';
+                twoFactorBtn.onclick = function() { disableTwoFactor(); };
+            } else {
+                twoFactorStatus.textContent = 'Disabled';
+                twoFactorStatus.className = 'security-status status-disabled';
+                twoFactorBtn.innerHTML = '<i class="fas fa-qrcode"></i> Enable 2FA';
+                twoFactorBtn.onclick = function() { enableTwoFactor(); };
+            }
+        }
+        
+        // Switch tabs
+        function switchTab(tabName) {
+            // Remove active class from all menu items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to clicked menu item
+            event.target.closest('.menu-item').classList.add('active');
+            
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Load data for specific tabs
+            if (tabName === 'devices') {
+                loadConnectedDevices();
+            }
+        }
+        
+        // Save profile
+        function saveProfile() {
+            const username = localStorage.getItem('username');
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userIndex = users.findIndex(u => u.username === username);
+            
+            if (userIndex === -1) {
+                showToast('User not found', 'error');
+                return;
+            }
+            
+            // Get form values
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const country = document.getElementById('country').value;
+            const timezone = document.getElementById('timezone').value;
+            const bio = document.getElementById('bio').value.trim();
+            
+            // Validation
+            if (!email) {
+                showToast('Email is required', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Update user data
+            users[userIndex].firstName = firstName;
+            users[userIndex].lastName = lastName;
+            users[userIndex].fullName = firstName + ' ' + lastName;
+            users[userIndex].email = email;
+            users[userIndex].phone = phone;
+            users[userIndex].country = country;
+            users[userIndex].timezone = timezone;
+            users[userIndex].bio = bio;
+            
+            // Save to localStorage
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Update UI
+            document.getElementById('profileFullName').textContent = firstName + ' ' + lastName;
+            const initials = getInitials(firstName + ' ' + lastName);
+            document.getElementById('avatarInitials').textContent = initials;
+            document.getElementById('modalAvatarInitials').textContent = initials;
+            
+            // Log activity
+            const activityLogs = JSON.parse(localStorage.getItem('activityLogs')) || [];
+            activityLogs.push({
+                username: username,
+                action: 'UPDATE_PROFILE',
+                details: 'Updated profile information',
+                timestamp: new Date().toISOString(),
+                ip: 'N/A'
+            });
+            localStorage.setItem('activityLogs', JSON.stringify(activityLogs));
+            
+            showToast('Profile updated successfully!', 'success');
+        }
+        
+        // Reset form
+        function resetForm() {
+            const username = localStorage.getItem('username');
+            loadProfileData(username);
+            showToast('Form reset to saved values', 'info');
+        }
+        
+        // Change password
+        function changePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showToast('Please fill all password fields', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showToast('New passwords do not match', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            const username = localStorage.getItem('username');
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userIndex = users.findIndex(u => u.username === username);
+            
+            if (userIndex === -1) {
+                showToast('User not found', 'error');
+                return;
+            }
+            
+            // Check current password
+            if (users[userIndex].password !== currentPassword) {
+                showToast('Current password is incorrect', 'error');
+                return;
+            }
+            
+            // Update password
+            users[userIndex].password = newPassword;
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Clear form
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            
+            // Log activity
+            const activityLogs = JSON.parse(localStorage.getItem('activityLogs')) || [];
+            activityLogs.push({
+                username: username,
+                action: 'CHANGE_PASSWORD',
+                details: 'Password changed',
+                timestamp: new Date().toISOString(),
+                ip: 'N/A'
+            });
+            localStorage.setItem('activityLogs', JSON.stringify(activityLogs));
+            
+            showToast('Password changed successfully!', 'success');
+        }
+        
+        // Enable two-factor authentication
+        function enableTwoFactor() {
+            const twoFactorEnabled = localStorage.getItem('twoFactorEnabled') === 'true';
+            
+            if (twoFactorEnabled) {
+                disableTwoFactor();
+                return;
+            }
+            
+            // Simulate enabling 2FA
+            localStorage.setItem('twoFactorEnabled', 'true');
+            
+            const twoFactorStatus = document.getElementById('twoFactorStatus');
+            const twoFactorBtn = document.getElementById('twoFactorBtn');
+            
+            twoFactorStatus.textContent = 'Enabled';
+            twoFactorStatus.className = 'security-status status-enabled';
+            twoFactorBtn.innerHTML = '<i class="fas fa-qrcode"></i> Disable 2FA';
+            twoFactorBtn.onclick = function() { disableTwoFactor(); };
+            
+            showToast('Two-factor authentication enabled!', 'success');
+        }
+        
+        // Disable two-factor authentication
+        function disableTwoFactor() {
+            localStorage.setItem('twoFactorEnabled', 'false');
+            
+            const twoFactorStatus = document.getElementById('twoFactorStatus');
+            const twoFactorBtn = document.getElementById('twoFactorBtn');
+            
+            twoFactorStatus.textContent = 'Disabled';
+            twoFactorStatus.className = 'security-status status-disabled';
+            twoFactorBtn.innerHTML = '<i class="fas fa-qrcode"></i> Enable 2FA';
+            twoFactorBtn.onclick = function() { enableTwoFactor(); };
+            
+            showToast('Two-factor authentication disabled', 'info');
+        }
+        
+        // Save notification settings
+        function saveNotificationSettings() {
+            const notificationSettings = {
+                orderNotifications: document.getElementById('orderNotifications').checked,
+                promoNotifications: document.getElementById('promoNotifications').checked,
+                affiliateNotifications: document.getElementById('affiliateNotifications').checked,
+                securityNotifications: document.getElementById('securityNotifications').checked
+            };
+            
+            localStorage.setItem('notificationSettings', JSON.stringify(notificationSettings));
+            showToast('Notification settings saved!', 'success');
+        }
+        
+        // Update notification count
+        function updateNotificationCount() {
+            const notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            const unreadCount = notifications.filter(n => !n.read).length;
+            const notificationCount = document.getElementById('notificationCount');
+            
+            if (notificationCount) {
+                notificationCount.textContent = unreadCount;
+                notificationCount.style.display = unreadCount > 0 ? 'flex' : 'none';
+            }
+        }
+        
+        // Load connected devices
+        function loadConnectedDevices() {
+            const devices = JSON.parse(localStorage.getItem('connectedDevices')) || [
+                {
+                    id: '1',
+                    name: 'Chrome on Windows',
+                    type: 'desktop',
+                    lastActive: new Date().toISOString(),
+                    location: 'New York, US',
+                    current: true
+                },
+                {
+                    id: '2',
+                    name: 'Safari on iPhone',
+                    type: 'mobile',
+                    lastActive: new Date(Date.now() - 86400000).toISOString(), // 1 day ago
+                    location: 'California, US',
+                    current: false
+                },
+                {
+                    id: '3',
+                    name: 'Firefox on Mac',
+                    type: 'desktop',
+                    lastActive: new Date(Date.now() - 604800000).toISOString(), // 7 days ago
+                    location: 'London, UK',
+                    current: false
+                }
+            ];
+            
+            const container = document.getElementById('devicesList');
+            if (!container) return;
+            
+            container.innerHTML = devices.map(device => `
+                <div class="device-item ${device.current ? 'current-device' : ''}">
+                    <div class="device-icon">
+                        <i class="fas fa-${device.type === 'mobile' ? 'mobile-alt' : 'desktop'}"></i>
+                    </div>
+                    <div class="device-info">
+                        <div class="device-name">${device.name}</div>
+                        <div class="device-details">
+                            ${device.location} • Last active: ${formatTime(device.lastActive)}
+                            ${device.current ? ' • <strong>Current Device</strong>' : ''}
+                        </div>
+                    </div>
+                    ${!device.current ? `<button class="btn btn-sm btn-danger" onclick="logoutDevice('${device.id}')">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        // Logout from a device
+        function logoutDevice(deviceId) {
+            const devices = JSON.parse(localStorage.getItem('connectedDevices')) || [];
+            const updatedDevices = devices.filter(device => device.id !== deviceId);
+            localStorage.setItem('connectedDevices', JSON.stringify(updatedDevices));
+            
+            loadConnectedDevices();
+            showToast('Device logged out successfully', 'success');
+        }
+        
+        // View active sessions
+        function viewActiveSessions() {
+            showToast('Sessions management would open here', 'info');
+        }
+        
+        // Logout all sessions
+        function logoutAllSessions() {
+            if (confirm('Are you sure you want to logout from all devices? This will end your current session too.')) {
+                // Keep only current device
+                const devices = JSON.parse(localStorage.getItem('connectedDevices')) || [];
+                const currentDevice = devices.find(device => device.current);
+                
+                localStorage.setItem('connectedDevices', JSON.stringify(currentDevice ? [currentDevice] : []));
+                
+                loadConnectedDevices();
+                showToast('Logged out from all other devices', 'success');
+            }
+        }
+        
+        // Open avatar upload modal
+        function openAvatarUpload() {
+            document.getElementById('avatarModal').style.display = 'flex';
+            
+            // Setup file input change event
+            document.getElementById('avatarInput').onchange = function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const avatarPreview = document.getElementById('avatarPreview');
+                        const modalAvatarInitials = document.getElementById('modalAvatarInitials');
+                        
+                        avatarPreview.src = e.target.result;
+                        avatarPreview.style.display = 'block';
+                        modalAvatarInitials.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+        }
+        
+        // Close avatar modal
+        function closeAvatarModal() {
+            document.getElementById('avatarModal').style.display = 'none';
+            document.getElementById('avatarInput').value = '';
+            
+            // Reset preview
+            const avatarPreview = document.getElementById('avatarPreview');
+            const modalAvatarInitials = document.getElementById('modalAvatarInitials');
+            
+            avatarPreview.src = '';
+            avatarPreview.style.display = 'none';
+            modalAvatarInitials.style.display = 'block';
+        }
+        
+        // Save avatar
+        function saveAvatar() {
+            const avatarPreview = document.getElementById('avatarPreview');
+            
+            if (avatarPreview.src && avatarPreview.src !== window.location.href) {
+                // In a real app, you would upload the image to a server
+                // For this demo, we'll just show a success message
+                showToast('Profile picture updated successfully!', 'success');
+                closeAvatarModal();
+            } else {
+                showToast('Please select an image first', 'error');
+            }
+        }
+        
+        // Delete account
+        function deleteAccount() {
+            if (confirm('⚠️ ARE YOU SURE? This will permanently delete your account and all associated data. This action cannot be undone.')) {
+                const username = localStorage.getItem('username');
+                
+                // In a real app, you would make an API call here
+                // For this demo, we'll just simulate it
+                
+                // Clear user data
+                localStorage.removeItem('loggedIn');
+                localStorage.removeItem('username');
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('userName');
+                
+                showToast('Account deleted successfully', 'info');
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }
+        }
+        
+        // Clear all data
+        function clearAllData() {
+            if (confirm('⚠️ This will clear ALL data including products, users, orders, etc. Are you sure?')) {
+                localStorage.clear();
+                showToast('All data cleared', 'info');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }
+        }
+        
+        // Export data
+        function exportData() {
+            const allData = {
+                users: JSON.parse(localStorage.getItem('users')) || [],
+                products: JSON.parse(localStorage.getItem('products')) || [],
+                orders: JSON.parse(localStorage.getItem('orders')) || [],
+                cart: JSON.parse(localStorage.getItem('cart')) || [],
+                wishlist: JSON.parse(localStorage.getItem('wishlist')) || [],
+                activityLogs: JSON.parse(localStorage.getItem('activityLogs')) || [],
+                affiliateData: JSON.parse(localStorage.getItem('affiliateData')) || {},
+                settings: {
+                    notificationSettings: JSON.parse(localStorage.getItem('notificationSettings')) || {},
+                    twoFactorEnabled: localStorage.getItem('twoFactorEnabled') === 'true'
+                }
+            };
+            
+            const dataStr = JSON.stringify(allData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = 'bxv-data-export.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showToast('Data exported successfully!', 'success');
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userName');
+            
+            showToast('Logged out successfully', 'info');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+        
+        // Helper functions
+        function getInitials(name) {
+            return name
+                .split(' ')
+                .map(part => part[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+        }
+        
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diff = now - date;
+            
+            if (diff < 60000) return 'Just now';
+            if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
+            if (diff < 86400000) return `${Math.floor(diff / 3600000)}h ago`;
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+        
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            // Remove existing toasts
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.getElementById('toastContainer').appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+        
+        // Switch style for toggle switches
+        const style = document.createElement('style');
+        style.textContent = `
+            .switch {
+                position: relative;
+                display: inline-block;
+                width: 50px;
+                height: 24px;
+            }
+            
+            .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+            
+            .slider {
+                position: absolute;
+                cursor: pointer;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #ccc;
+                transition: .4s;
+                border-radius: 24px;
+            }
+            
+            .slider:before {
+                position: absolute;
+                content: "";
+                height: 16px;
+                width: 16px;
+                left: 4px;
+                bottom: 4px;
+                background-color: white;
+                transition: .4s;
+                border-radius: 50%;
+            }
+            
+            input:checked + .slider {
+                background-color: var(--p);
+            }
+            
+            input:checked + .slider:before {
+                transform: translateX(26px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

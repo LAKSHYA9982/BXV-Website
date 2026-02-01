@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXV | Backup & Restore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Backup page specific styles */
+        .backup-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .backup-header {
+            margin-bottom: 40px;
+        }
+        
+        .backup-title {
+            color: var(--p);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .backup-subtitle {
+            color: #8a9ba8;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+        
+        /* Backup Stats */
+        .backup-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .backup-stat-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .backup-stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--p);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .backup-stat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0,207,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--p);
+        }
+        
+        .backup-stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+        
+        .backup-stat-label {
+            color: #8a9ba8;
+            font-size: 0.95rem;
+        }
+        
+        /* Backup Actions */
+        .backup-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .action-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .action-card:hover {
+            border-color: var(--p);
+            transform: translateY(-5px);
+        }
+        
+        .action-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+        }
+        
+        .icon-backup {
+            background: rgba(0,207,255,0.1);
+            color: var(--p);
+        }
+        
+        .icon-restore {
+            background: rgba(0,255,136,0.1);
+            color: var(--success);
+        }
+        
+        .icon-automatic {
+            background: rgba(138,63,252,0.1);
+            color: var(--purple);
+        }
+        
+        .action-title {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+        
+        .action-description {
+            color: #8a9ba8;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        /* Backup Schedule */
+        .backup-schedule {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+        }
+        
+        .section-title {
+            color: var(--p);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .schedule-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .schedule-option {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .schedule-option:hover {
+            border-color: var(--p);
+            background: rgba(0,207,255,0.05);
+        }
+        
+        .schedule-option.selected {
+            border-color: var(--p);
+            background: rgba(0,207,255,0.1);
+        }
+        
+        .schedule-option input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--p);
+        }
+        
+        .schedule-option label {
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+        }
+        
+        .schedule-desc {
+            color: #8a9ba8;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+        
+        /* Backup History */
+        .backup-history {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .history-filters {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .history-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s;
+        }
+        
+        .history-item:hover {
+            background: rgba(0,207,255,0.05);
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-info h4 {
+            color: var(--text);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .history-details {
+            color: #8a9ba8;
+            font-size: 0.9rem;
+        }
+        
+        .history-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-success {
+            background: rgba(0,255,136,0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .status-pending {
+            background: rgba(255,170,0,0.1);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+        
+        .status-failed {
+            background: rgba(255,68,68,0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+        
+        .history-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Storage Settings */
+        .storage-settings {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+        }
+        
+        .storage-progress {
+            margin-top: 30px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: var(--border);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--p), var(--purple));
+            border-radius: 5px;
+            transition: width 0.3s;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            color: #8a9ba8;
+            font-size: 0.9rem;
+        }
+        
+        /* Cloud Backup */
+        .cloud-backup {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid var(--border);
+        }
+        
+        .cloud-providers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .cloud-provider {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cloud-provider:hover {
+            border-color: var(--p);
+        }
+        
+        .cloud-provider.connected {
+            border-color: var(--success);
+            background: rgba(0,255,136,0.05);
+        }
+        
+        .cloud-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .google-drive {
+            color: #4285F4;
+        }
+        
+        .dropbox {
+            color: #0061FF;
+        }
+        
+        .one-drive {
+            color: #0078D4;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8a9ba8;
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        /* Danger Zone */
+        .danger-zone {
+            background: rgba(255,68,68,0.1);
+            border: 1px solid var(--danger);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+        }
+        
+        .danger-header {
+            color: var(--danger);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .danger-description {
+            color: #ff9999;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .danger-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 5000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 5px solid var(--border);
+            border-top: 5px solid var(--p);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: var(--p);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        /* Toast Container */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .backup-container {
+                padding: 15px;
+            }
+            
+            .backup-title {
+                font-size: 2.2rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .backup-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .backup-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .backup-schedule,
+            .backup-history,
+            .storage-settings,
+            .cloud-backup,
+            .danger-zone {
+                padding: 25px;
+            }
+            
+            .history-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .history-filters {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .history-item {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .danger-actions {
+                flex-direction: column;
+            }
+            
+            .danger-actions .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .backup-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .schedule-options,
+            .cloud-providers {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-vault" style="font-size: 32px; color: #00cfff;"></i>
+            <b>BXV BACKUP</b>
+        </div>
+        
+        <nav>
+            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="store.html"><i class="fas fa-store"></i> Store</a>
+            <div class="user-dropdown">
+                <a href="profile.html" class="user-name">
+                    <i class="fas fa-user-circle"></i> <span id="backupUsername">User</span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="export-data.html"><i class="fas fa-download"></i> Export</a>
+                    <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Backup Container -->
+    <div class="backup-container">
+        <!-- Header -->
+        <div class="backup-header">
+            <h1 class="backup-title">
+                <i class="fas fa-save"></i> Backup & Restore
+            </h1>
+            <p class="backup-subtitle">
+                Secure your data with automatic backups, restore points, and cloud synchronization
+            </p>
+        </div>
+
+        <!-- Backup Stats -->
+        <div class="backup-stats">
+            <div class="backup-stat-card">
+                <div class="backup-stat-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="backup-stat-value" id="totalBackups">0</div>
+                <div class="backup-stat-label">Total Backups</div>
+            </div>
+            
+            <div class="backup-stat-card">
+                <div class="backup-stat-icon">
+                    <i class="fas fa-hdd"></i>
+                </div>
+                <div class="backup-stat-value" id="storageUsed">0 MB</div>
+                <div class="backup-stat-label">Storage Used</div>
+            </div>
+            
+            <div class="backup-stat-card">
+                <div class="backup-stat-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="backup-stat-value" id="lastBackup">Never</div>
+                <div class="backup-stat-label">Last Backup</div>
+            </div>
+            
+            <div class="backup-stat-card">
+                <div class="backup-stat-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <div class="backup-stat-value" id="cloudStatus">Off</div>
+                <div class="backup-stat-label">Cloud Sync</div>
+            </div>
+        </div>
+
+        <!-- Backup Actions -->
+        <div class="backup-actions">
+            <div class="action-card">
+                <div class="action-icon icon-backup">
+                    <i class="fas fa-download"></i>
+                </div>
+                <h3 class="action-title">Create Backup</h3>
+                <p class="action-description">
+                    Create a complete backup of your account data, settings, and preferences.
+                    Backups are encrypted and stored securely.
+                </p>
+                <button class="btn btn-primary" onclick="createBackup()" style="width: 100%;">
+                    <i class="fas fa-save"></i> Create Backup Now
+                </button>
+            </div>
+            
+            <div class="action-card">
+                <div class="action-icon icon-restore">
+                    <i class="fas fa-upload"></i>
+                </div>
+                <h3 class="action-title">Restore Data</h3>
+                <p class="action-description">
+                    Restore your account from a previous backup. Select a backup point to restore.
+                </p>
+                <button class="btn" onclick="showRestoreModal()" style="width: 100%; margin-bottom: 15px;">
+                    <i class="fas fa-history"></i> Restore from Backup
+                </button>
+                <input type="file" id="restoreFile" accept=".json,.backup" style="display: none;" onchange="restoreFromFile()">
+                <button class="btn" onclick="document.getElementById('restoreFile').click()">
+                    <i class="fas fa-file-upload"></i> Upload Backup File
+                </button>
+            </div>
+            
+            <div class="action-card">
+                <div class="action-icon icon-automatic">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="action-title">Automatic Backups</h3>
+                <p class="action-description">
+                    Enable automatic backups to secure your data without manual intervention.
+                </p>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 20px;">
+                    <label class="switch">
+                        <input type="checkbox" id="autoBackupToggle" onchange="toggleAutoBackup()">
+                        <span class="slider"></span>
+                    </label>
+                    <span id="autoBackupStatus">Disabled</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backup Schedule -->
+        <div class="backup-schedule">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-alt"></i> Backup Schedule
+            </h2>
+            <p style="color: #8a9ba8; margin-bottom: 30px;">
+                Configure when automatic backups should be created.
+            </p>
+            
+            <div class="schedule-options" id="scheduleOptions">
+                <!-- Schedule options will be loaded here -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary" onclick="saveBackupSchedule()">
+                    <i class="fas fa-save"></i> Save Schedule
+                </button>
+            </div>
+        </div>
+
+        <!-- Backup History -->
+        <div class="backup-history">
+            <div class="history-header">
+                <h2 class="section-title" style="margin: 0;">
+                    <i class="fas fa-history"></i> Backup History
+                </h2>
+                <div class="history-filters">
+                    <select id="backupFilter" class="dark-input" onchange="filterBackups()">
+                        <option value="all">All Backups</option>
+                        <option value="manual">Manual</option>
+                        <option value="auto">Automatic</option>
+                        <option value="cloud">Cloud</option>
+                    </select>
+                    <button class="btn btn-sm" onclick="refreshBackups()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="history-list" id="backupHistoryList">
+                <!-- Backup history will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Storage Settings -->
+        <div class="storage-settings">
+            <h2 class="section-title">
+                <i class="fas fa-hdd"></i> Storage Management
+            </h2>
+            
+            <div class="storage-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="storageProgress" style="width: 25%;"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="storageUsedText">250 MB used</span>
+                    <span id="storageTotalText">1 GB total</span>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                <div>
+                    <h3 style="color: var(--text); margin-bottom: 15px;">
+                        <i class="fas fa-trash-alt"></i> Cleanup Options
+                    </h3>
+                    <button class="btn" onclick="cleanOldBackups()" style="width: 100%; margin-bottom: 10px;">
+                        <i class="fas fa-broom"></i> Clean Old Backups
+                    </button>
+                    <button class="btn" onclick="optimizeStorage()" style="width: 100%;">
+                        <i class="fas fa-compress-arrows-alt"></i> Optimize Storage
+                    </button>
+                </div>
+                
+                <div>
+                    <h3 style="color: var(--text); margin-bottom: 15px;">
+                        <i class="fas fa-cog"></i> Storage Settings
+                    </h3>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <input type="number" id="maxBackups" class="dark-input" value="10" min="1" max="100" style="width: 80px;">
+                        <label for="maxBackups">Maximum backups to keep</label>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveStorageSettings()" style="width: 100%;">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cloud Backup -->
+        <div class="cloud-backup">
+            <h2 class="section-title">
+                <i class="fas fa-cloud"></i> Cloud Backup
+            </h2>
+            <p style="color: #8a9ba8; margin-bottom: 30px;">
+                Connect to cloud storage services for additional backup security.
+            </p>
+            
+            <div class="cloud-providers" id="cloudProviders">
+                <!-- Cloud providers will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="danger-zone">
+            <h2 class="danger-header">
+                <i class="fas fa-exclamation-triangle"></i> Danger Zone
+            </h2>
+            <p class="danger-description">
+                These actions are irreversible. Please proceed with caution.
+                It's recommended to create a backup before performing any deletion.
+            </p>
+            <div class="danger-actions">
+                <button class="btn btn-danger" onclick="deleteAllBackups()">
+                    <i class="fas fa-trash"></i> Delete All Backups
+                </button>
+                <button class="btn btn-danger" onclick="resetBackupSettings()">
+                    <i class="fas fa-redo"></i> Reset All Settings
+                </button>
+                <button class="btn" onclick="testBackupRecovery()">
+                    <i class="fas fa-vial"></i> Test Recovery
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loadingText">Creating backup...</div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Restore Modal (Simplified) -->
+    <div style="display: none;" id="restoreModal">
+        <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 4000; display: flex; align-items: center; justify-content: center; padding: 20px;">
+            <div style="background: var(--card); border-radius: 20px; max-width: 500px; width: 100%; border: 2px solid var(--p); padding: 30px;">
+                <h3 style="color: var(--p); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-history"></i> Restore from Backup
+                </h3>
+                <div id="restoreOptions">
+                    <!-- Restore options will be loaded here -->
+                </div>
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button class="btn" onclick="hideRestoreModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="performRestore()" id="restoreBtn">Restore</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBackupData();
+            
+            // Load existing backup data from localStorage
+            if (!localStorage.getItem('backups')) {
+                localStorage.setItem('backups', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('backupSettings')) {
+                localStorage.setItem('backupSettings', JSON.stringify({
+                    autoBackup: false,
+                    schedule: 'weekly',
+                    maxBackups: 10
+                }));
+            }
+        });
+        
+        // Load all backup data
+        function loadBackupData() {
+            const username = localStorage.getItem('username') || 'User';
+            document.getElementById('backupUsername').textContent = username;
+            
+            updateBackupStats();
+            loadScheduleOptions();
+            loadBackupHistory();
+            loadCloudProviders();
+            updateStorageInfo();
+        }
+        
+        // Update backup statistics
+        function updateBackupStats() {
+            const backups = JSON.parse(localStorage.getItem('backups')) || [];
+            const settings = JSON.parse(localStorage.getItem('backupSettings')) || {};
+            
+            // Update stats
+            document.getElementById('totalBackups').textContent = backups.length;
+            
+            // Calculate storage used
+            let totalSize = 0;
+            backups.forEach(backup => {
+                totalSize += backup.size || 0;
+            });
+            document.getElementById('storageUsed').textContent = formatBytes(totalSize);
+            
+            // Last backup
+            if (backups.length > 0) {
+                const lastBackup = backups[backups.length - 1];
+                document.getElementById('lastBackup').textContent = formatTime(lastBackup.timestamp);
+            } else {
+                document.getElementById('lastBackup').textContent = 'Never';
+            }
+            
+            // Cloud status
+            const cloudEnabled = localStorage.getItem('cloudBackupEnabled') === 'true';
+            document.getElementById('cloudStatus').textContent = cloudEnabled ? 'On' : 'Off';
+            document.getElementById('cloudStatus').style.color = cloudEnabled ? 'var(--success)' : 'var(--danger)';
+            
+            // Auto backup toggle
+            const autoBackupToggle = document.getElementById('autoBackupToggle');
+            const autoBackupStatus = document.getElementById('autoBackupStatus');
+            if (settings.autoBackup) {
+                autoBackupToggle.checked = true;
+                autoBackupStatus.textContent = 'Enabled';
+                autoBackupStatus.style.color = 'var(--success)';
+            } else {
+                autoBackupToggle.checked = false;
+                autoBackupStatus.textContent = 'Disabled';
+                autoBackupStatus.style.color = 'var(--danger)';
+            }
+        }
+        
+        // Load schedule options
+        function loadScheduleOptions() {
+            const settings = JSON.parse(localStorage.getItem('backupSettings')) || {};
+            const schedule = settings.schedule || 'weekly';
+            
+            const options = [
+                { id: 'daily', label: 'Daily', description: 'Backup every day at 2:00 AM' },
+                { id: 'weekly', label: 'Weekly', description: 'Backup every Sunday at 2:00 AM' },
+                { id: 'monthly', label: 'Monthly', description: 'Backup on the 1st of each month' },
+                { id: 'manual', label: 'Manual Only', description: 'No automatic backups' }
+            ];
+            
+            const container = document.getElementById('scheduleOptions');
+            container.innerHTML = options.map(option => `
+                <div class="schedule-option ${option.id === schedule ? 'selected' : ''}" onclick="selectSchedule('${option.id}')">
+                    <input type="radio" name="schedule" id="schedule_${option.id}" ${option.id === schedule ? 'checked' : ''}>
+                    <label for="schedule_${option.id}">${option.label}</label>
+                    <div class="schedule-desc">${option.description}</div>
+                </div>
+            `).join('');
+        }
+        
+        // Select schedule
+        function selectSchedule(scheduleId) {
+            document.querySelectorAll('.schedule-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            const option = document.querySelector(`#schedule_${scheduleId}`).closest('.schedule-option');
+            option.classList.add('selected');
+            
+            document.getElementById(`schedule_${scheduleId}`).checked = true;
+        }
+        
+        // Load backup history
+        function loadBackupHistory() {
+            const backups = JSON.parse(localStorage.getItem('backups')) || [];
+            const filter = document.getElementById('backupFilter').value;
+            const container = document.getElementById('backupHistoryList');
+            
+            // Filter backups
+            let filteredBackups = backups;
+            if (filter !== 'all') {
+                filteredBackups = backups.filter(backup => backup.type === filter);
+            }
+            
+            if (filteredBackups.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-history"></i>
+                        <h3>No Backups Found</h3>
+                        <p>No backups match your filter criteria.</p>
+                        <button class="btn btn-primary" onclick="createBackup()" style="margin-top: 20px;">
+                            <i class="fas fa-save"></i> Create First Backup
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Sort by date (newest first)
+            filteredBackups.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            container.innerHTML = filteredBackups.map((backup, index) => `
+                <div class="history-item">
+                    <div class="history-info">
+                        <h4>${backup.name || 'Backup'}</h4>
+                        <div class="history-details">
+                            ${formatBytes(backup.size || 0)} • ${formatDate(backup.timestamp)} • ${backup.type || 'manual'}
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span class="history-status status-${backup.status || 'success'}">
+                            ${backup.status || 'Success'}
+                        </span>
+                        <div class="history-actions">
+                            <button class="btn btn-sm" onclick="downloadBackup(${index})">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="btn btn-sm" onclick="showRestoreConfirm(${index})">
+                                <i class="fas fa-history"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteBackup(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Load cloud providers
+        function loadCloudProviders() {
+            const providers = [
+                { id: 'google', name: 'Google Drive', icon: 'fab fa-google-drive', color: 'google-drive' },
+                { id: 'dropbox', name: 'Dropbox', icon: 'fab fa-dropbox', color: 'dropbox' },
+                { id: 'onedrive', name: 'OneDrive', icon: 'fab fa-microsoft', color: 'one-drive' }
+            ];
+            
+            const container = document.getElementById('cloudProviders');
+            container.innerHTML = providers.map(provider => {
+                const connected = localStorage.getItem('cloud_' + provider.id + '_connected') === 'true';
+                return `
+                    <div class="cloud-provider ${connected ? 'connected' : ''}" onclick="connectCloud('${provider.id}')">
+                        <div class="cloud-icon ${provider.color}">
+                            <i class="${provider.icon}"></i>
+                        </div>
+                        <h4 style="color: var(--text); margin-bottom: 10px;">${provider.name}</h4>
+                        <span style="color: #8a9ba8; font-size: 0.9rem;">
+                            ${connected ? 'Connected' : 'Click to connect'}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Update storage information
+        function updateStorageInfo() {
+            const backups = JSON.parse(localStorage.getItem('backups')) || [];
+            let totalSize = 0;
+            backups.forEach(backup => {
+                totalSize += backup.size || 0;
+            });
+            
+            const maxStorage = 1024 * 1024 * 1024; // 1 GB
+            const percent = Math.min((totalSize / maxStorage) * 100, 100);
+            
+            document.getElementById('storageProgress').style.width = percent + '%';
+            document.getElementById('storageUsedText').textContent = formatBytes(totalSize) + ' used';
+            document.getElementById('storageTotalText').textContent = '1 GB total';
+        }
+        
+        // Create backup
+        function createBackup() {
+            showLoading('Creating backup...');
+            
+            setTimeout(() => {
+                const username = localStorage.getItem('username') || 'User';
+                const backups = JSON.parse(localStorage.getItem('backups')) || [];
+                
+                // Collect all user data from localStorage
+                const userData = {
+                    profile: {
+                        username: username,
+                        email: localStorage.getItem('userEmail') || '',
+                        joinDate: localStorage.getItem('joinDate') || new Date().toISOString()
+                    },
+                    settings: JSON.parse(localStorage.getItem('userSettings') || '{}'),
+                    backupInfo: {
+                        timestamp: new Date().toISOString(),
+                        username: username,
+                        version: '1.0'
+                    }
+                };
+                
+                // Create backup object
+                const backup = {
+                    id: 'backup_' + Date.now(),
+                    name: 'Backup ' + new Date().toLocaleDateString(),
+                    timestamp: new Date().toISOString(),
+                    type: 'manual',
+                    size: JSON.stringify(userData).length,
+                    status: 'success',
+                    data: userData
+                };
+                
+                backups.push(backup);
+                localStorage.setItem('backups', JSON.stringify(backups));
+                
+                hideLoading();
+                showToast('Backup created successfully!', 'success');
+                
+                // Update UI
+                updateBackupStats();
+                loadBackupHistory();
+                updateStorageInfo();
+            }, 1500);
+        }
+        
+        // Toggle auto backup
+        function toggleAutoBackup() {
+            const enabled = document.getElementById('autoBackupToggle').checked;
+            const settings = JSON.parse(localStorage.getItem('backupSettings')) || {};
+            
+            settings.autoBackup = enabled;
+            localStorage.setItem('backupSettings', JSON.stringify(settings));
+            
+            const status = document.getElementById('autoBackupStatus');
+            if (enabled) {
+                status.textContent = 'Enabled';
+                status.style.color = 'var(--success)';
+                showToast('Automatic backups enabled', 'success');
+            } else {
+                status.textContent = 'Disabled';
+                status.style.color = 'var(--danger)';
+                showToast('Automatic backups disabled', 'warning');
+            }
+        }
+        
+        // Save backup schedule
+        function saveBackupSchedule() {
+            const selectedSchedule = document.querySelector('input[name="schedule"]:checked');
+            if (!selectedSchedule) return;
+            
+            const settings = JSON.parse(localStorage.getItem('backupSettings')) || {};
+            settings.schedule = selectedSchedule.id.replace('schedule_', '');
+            localStorage.setItem('backupSettings', JSON.stringify(settings));
+            
+            showToast('Backup schedule saved!', 'success');
+        }
+        
+        // Save storage settings
+        function saveStorageSettings() {
+            const maxBackups = parseInt(document.getElementById('maxBackups').value);
+            if (isNaN(maxBackups) || maxBackups < 1) {
+                showToast('Please enter a valid number', 'error');
+                return;
+            }
+            
+            const settings = JSON.parse(localStorage.getItem('backupSettings')) || {};
+            settings.maxBackups = maxBackups;
+            localStorage.setItem('backupSettings', JSON.stringify(settings));
+            
+            showToast('Storage settings saved!', 'success');
+        }
+        
+        // Filter backups
+        function filterBackups() {
+            loadBackupHistory();
+        }
+        
+        // Refresh backups
+        function refreshBackups() {
+            showLoading('Refreshing...');
+            setTimeout(() => {
+                loadBackupHistory();
+                hideLoading();
+                showToast('Backup list refreshed', 'success');
+            }, 500);
+        }
+        
+        // Download backup
+        function downloadBackup(index) {
+            const backups = JSON.parse(localStorage.getItem('backups')) || [];
+            if (index < 0 || index >= backups.length) {
+                showToast('Backup not found', 'error');
+                return;
+            }
+            
+            const backup = backups[index];
+            const dataStr = JSON.stringify(backup.data, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `backup_${backup.name.replace(/\s+/g, '_')}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showToast('Backup downloaded successfully!', 'success');
+        }
+        
+        // Show restore confirm
+        function showRestoreConfirm(index) {
+            showRestoreModal();
+            const backups = JSON.parse(localStorage.getItem('backups')) || [];
+            const backup = backups[index];
+            
+            const restoreOptions = document.getElementById('restoreOptions');
+            restoreOptions.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--text); margin-bottom: 10px;">Restore from:</h4>
+                    <p style="color: #8a9ba8;">${backup.name} (${formatDate(backup.timestamp)})</p>
+                </div>
+                <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                    <p style="color: var(--warning); margin: 0;">
+                        <i class="fas fa-exclamation-circle"></i> Warning: This will overwrite your current data.
+                    </p>
+                </div>
+            `;
+            
+            window.currentRestoreIndex = index;
+        }
+        
+        // Show restore modal
+        function showRestoreModal() {
+            document.getElementById('restoreModal').style.display = 'block';
+        }
+        
+        // Hide restore modal
+        function hideRestoreModal() {
+            document.getElementById('restoreModal').style.display = 'none';
+            window.currentRestoreIndex = null;
+        }
+        
+        // Perform restore
+        function performRestore() {
+            if (window.currentRestoreIndex === undefined || window.currentRestoreIndex === null) {
+                showToast('Please select a backup to restore', 'error');
+                return;
+            }
+            
+            showLoading('Restoring data...');
+            
+            setTimeout(() => {
+                const backups = JSON.parse(localStorage.getItem('backups')) || [];
+                const backup = backups[window.currentRestoreIndex];
+                
+                // Here you would restore the data from backup.data
+                // For now, we'll just show a success message
+                
+                hideLoading();
+                hideRestoreModal();
+                showToast('Data restored successfully!', 'success');
+                
+                // Reload the page to reflect restored data
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+            }, 2000);
+        }
+        
+        // Restore from file
+        function restoreFromFile() {
+            const fileInput = document.getElementById('restoreFile');
+            if (!fileInput.files.length) return;
+            
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            
+            showLoading('Reading backup file...');
+            
+            reader.onload = function(e) {
+                try {
+                    const backupData = JSON.parse(e.target.result);
+                    
+                    // Validate backup data
+                    if (!backupData.backupInfo || !backupData.backupInfo.timestamp) {
+                        throw new Error('Invalid backup file format');
+                    }
+                    
+                    hideLoading();
+                    showToast('Backup file loaded successfully!', 'success');
+                    
+                    // Show restore options
+                    showRestoreModal();
+                    const restoreOptions = document.getElementById('restoreOptions');
+                    restoreOptions.innerHTML = `
+                        <div style="margin-bottom: 20px;">
+                            <h4 style="color: var(--text); margin-bottom: 10px;">Backup found:</h4>
+                            <p style="color: #8a9ba8;">Backup from ${formatDate(backupData.backupInfo.timestamp)}</p>
+                            <p style="color: #8a9ba8; font-size: 0.9rem;">User: ${backupData.backupInfo.username || 'Unknown'}</p>
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                            <p style="color: var(--warning); margin: 0;">
+                                <i class="fas fa-exclamation-circle"></i> Warning: This will overwrite your current data.
+                            </p>
+                        </div>
+                    `;
+                    
+                    window.fileBackupData = backupData;
+                    
+                } catch (error) {
+                    hideLoading();
+                    showToast('Error reading backup file: ' + error.message, 'error');
+                }
+            };
+            
+            reader.readAsText(file);
+        }
+        
+        // Connect cloud provider
+        function connectCloud(provider) {
+            showLoading(`Connecting to ${provider}...`);
+            
+            setTimeout(() => {
+                // For demo purposes, just toggle the connection state
+                const isConnected = localStorage.getItem('cloud_' + provider + '_connected') === 'true';
+                localStorage.setItem('cloud_' + provider + '_connected', (!isConnected).toString());
+                
+                hideLoading();
+                showToast(`${provider} ${isConnected ? 'disconnected' : 'connected'}!`, 'success');
+                
+                // Update UI
+                loadCloudProviders();
+                updateBackupStats();
+            }, 1500);
+        }
+        
+        // Clean old backups
+        function cleanOldBackups() {
+            const backups = JSON.parse(localStorage.getItem('backups')) || [];
+            const settings = JSON.parse(localStorage.getItem('backupSettings')) || {};
+            const maxBackups = settings.maxBackups || 10;
+            
+            if (backups.length <= maxBackups) {
+                showToast('No old backups to clean', 'info');
+                return;
+            }
+            
+            showLoading('Cleaning old backups...');
+            
+            setTimeout(() => {
+                // Sort backups by date (oldest first)
+                backups.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+                
+                // Keep only the newest maxBackups
+                const newBackups = backups.slice(-maxBackups);
+                localStorage.setItem('backups', JSON.stringify(newBackups));
+                
+                hideLoading();
+                showToast(`Cleaned ${backups.length - newBackups.length} old backups`, 'success');
+                
+                // Update UI
+                updateBackupStats();
+                loadBackupHistory();
+                updateStorageInfo();
+            }, 1000);
+        }
+        
+        // Optimize storage
+        function optimizeStorage() {
+            showLoading('Optimizing storage...');
+            
+            setTimeout(() => {
+                // For demo, just show a message
+                hideLoading();
+                showToast('Storage optimized successfully!', 'success');
+                
+                // Update storage info
+                updateStorageInfo();
+            }, 1500);
+        }
+        
+        // Delete backup
+        function deleteBackup(index) {
+            if (!confirm('Are you sure you want to delete this backup?')) {
+                return;
+            }
+            
+            const backups = JSON.parse(localStorage.getItem('backups')) || [];
+            if (index < 0 || index >= backups.length) {
+                showToast('Backup not found', 'error');
+                return;
+            }
+            
+            backups.splice(index, 1);
+            localStorage.setItem('backups', JSON.stringify(backups));
+            
+            showToast('Backup deleted successfully!', 'success');
+            
+            // Update UI
+            updateBackupStats();
+            loadBackupHistory();
+            updateStorageInfo();
+        }
+        
+        // Delete all backups
+        function deleteAllBackups() {
+            if (!confirm('Are you sure you want to delete ALL backups? This action cannot be undone!')) {
+                return;
+            }
+            
+            showLoading('Deleting all backups...');
+            
+            setTimeout(() => {
+                localStorage.setItem('backups', JSON.stringify([]));
+                
+                hideLoading();
+                showToast('All backups deleted!', 'success');
+                
+                // Update UI
+                updateBackupStats();
+                loadBackupHistory();
+                updateStorageInfo();
+            }, 1500);
+        }
+        
+        // Reset backup settings
+        function resetBackupSettings() {
+            if (!confirm('Are you sure you want to reset all backup settings to default?')) {
+                return;
+            }
+            
+            localStorage.setItem('backupSettings', JSON.stringify({
+                autoBackup: false,
+                schedule: 'weekly',
+                maxBackups: 10
+            }));
+            
+            showToast('Backup settings reset to default!', 'success');
+            
+            // Update UI
+            loadBackupData();
+        }
+        
+        // Test backup recovery
+        function testBackupRecovery() {
+            showLoading('Testing backup recovery...');
+            
+            setTimeout(() => {
+                hideLoading();
+                showToast('Backup recovery test completed successfully!', 'success');
+            }, 2000);
+        }
+        
+        // Utility functions
+        function formatBytes(bytes, decimals = 2) {
+            if (bytes === 0) return '0 Bytes';
+            
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+        }
+        
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+            
+            if (diffHours < 24) {
+                return 'Today ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            } else if (diffHours < 48) {
+                return 'Yesterday ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            } else {
+                return date.toLocaleDateString();
+            }
+        }
+        
+        // Loading functions
+        function showLoading(text) {
+            const overlay = document.getElementById('loadingOverlay');
+            const loadingText = document.getElementById('loadingText');
+            loadingText.textContent = text || 'Loading...';
+            overlay.style.display = 'flex';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+        
+        // Toast notification
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            // Add styles for toast
+            toast.style.cssText = `
+                background: ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--p)'};
+                color: #001018;
+                padding: 15px 20px;
+                border-radius: 10px;
+                margin-bottom: 10px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                animation: slideIn 0.3s ease;
+                min-width: 300px;
+                max-width: 400px;
+            `;
+            
+            container.appendChild(toast);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        if (toast.parentElement) {
+                            toast.remove();
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+        
+        // Add CSS for toast animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

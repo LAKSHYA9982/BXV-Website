@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXV | Activity Logs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Activity Logs Styles */
+        .activity-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .activity-header {
+            margin-bottom: 40px;
+        }
+        
+        .activity-title {
+            color: var(--p);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .activity-subtitle {
+            color: #8a9ba8;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+        
+        /* Activity Stats */
+        .activity-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .activity-stat-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .activity-stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--p);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .activity-stat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0,207,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--p);
+        }
+        
+        .activity-stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+        
+        .activity-stat-label {
+            color: #8a9ba8;
+            font-size: 0.95rem;
+        }
+        
+        /* Filters Bar */
+        .filters-bar {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .filter-select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(5, 11, 16, 0.8);
+            border: 1px solid var(--border);
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--p);
+        }
+        
+        .date-range {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Activity List */
+        .activity-list-container {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+        
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .header-title {
+            color: var(--p);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .list-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Activity Items */
+        .activity-items {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .activity-item {
+            display: flex;
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .activity-item:hover {
+            background: rgba(0,207,255,0.05);
+            border-radius: 10px;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+        
+        .icon-login {
+            background: rgba(0,207,255,0.1);
+            color: var(--p);
+        }
+        
+        .icon-purchase {
+            background: rgba(0,255,136,0.1);
+            color: var(--success);
+        }
+        
+        .icon-settings {
+            background: rgba(138,63,252,0.1);
+            color: var(--purple);
+        }
+        
+        .icon-security {
+            background: rgba(255,170,0,0.1);
+            color: var(--warning);
+        }
+        
+        .icon-error {
+            background: rgba(255,68,68,0.1);
+            color: var(--danger);
+        }
+        
+        .icon-system {
+            background: rgba(0,180,255,0.1);
+            color: #00b4ff;
+        }
+        
+        .icon-profile {
+            background: rgba(255,105,180,0.1);
+            color: #ff69b4;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .activity-user {
+            color: var(--p);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .activity-time {
+            color: #8a9ba8;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .activity-action {
+            color: var(--text);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .activity-details {
+            color: #8a9ba8;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .activity-ip {
+            font-family: monospace;
+            background: rgba(0,0,0,0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        
+        .activity-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 10px;
+            text-transform: uppercase;
+        }
+        
+        .status-success {
+            background: rgba(0,255,136,0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .status-failed {
+            background: rgba(255,68,68,0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+        
+        .status-warning {
+            background: rgba(255,170,0,0.1);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+        
+        /* Activity Filters */
+        .activity-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-chip {
+            padding: 8px 16px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-chip:hover {
+            border-color: var(--p);
+            background: rgba(0,207,255,0.1);
+        }
+        
+        .filter-chip.active {
+            background: rgba(0,207,255,0.2);
+            border-color: var(--p);
+            color: var(--p);
+        }
+        
+        /* Search Box */
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--p);
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 45px;
+            background: rgba(5, 11, 16, 0.8);
+            border: 1px solid var(--border);
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        /* Activity Summary */
+        .activity-summary {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .summary-item {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .summary-label {
+            color: #8a9ba8;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .summary-value {
+            color: var(--text);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .summary-change {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .change-up {
+            color: var(--success);
+        }
+        
+        .change-down {
+            color: var(--danger);
+        }
+        
+        /* Export Section */
+        .export-section {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        
+        /* Loading States */
+        .loading-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8a9ba8;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--p);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8a9ba8;
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .page-btn:hover {
+            border-color: var(--p);
+            background: rgba(0,207,255,0.1);
+        }
+        
+        .page-btn.active {
+            background: rgba(0,207,255,0.2);
+            border-color: var(--p);
+            color: var(--p);
+        }
+        
+        /* Activity Details Modal */
+        .activity-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: var(--card);
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            border: 2px solid var(--p);
+            overflow: hidden;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: var(--p);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--p);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .modal-close:hover {
+            background: rgba(0,207,255,0.1);
+        }
+        
+        .modal-body {
+            padding: 25px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .activity-container {
+                padding: 15px;
+            }
+            
+            .activity-title {
+                font-size: 2.2rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .filters-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .filter-group {
+                width: 100%;
+            }
+            
+            .date-range {
+                width: 100%;
+            }
+            
+            .activity-list-container {
+                padding: 20px;
+            }
+            
+            .list-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .list-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .activity-item {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .activity-icon {
+                margin-right: 0;
+                align-self: flex-start;
+            }
+            
+            .activity-header-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .activity-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .activity-filters {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-history" style="font-size: 32px; color: #00cfff;"></i>
+            <b>BXV ACTIVITY LOGS</b>
+        </div>
+        
+        <nav>
+            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="admin.html"><i class="fas fa-user-shield"></i> Admin Panel</a>
+            <a href="store.html"><i class="fas fa-store"></i> Store</a>
+            <div class="user-dropdown">
+                <a href="profile.html" class="user-name">
+                    <i class="fas fa-user-circle"></i> <span id="activityUsername">User</span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="activity-logs.html"><i class="fas fa-history"></i> Activity Logs</a>
+                    <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Activity Container -->
+    <div class="activity-container">
+        <!-- Header -->
+        <div class="activity-header">
+            <h1 class="activity-title">
+                <i class="fas fa-clipboard-list"></i> Activity Logs
+            </h1>
+            <p class="activity-subtitle">
+                Track all user and system activities, logins, purchases, and system events
+            </p>
+        </div>
+
+        <!-- Activity Stats -->
+        <div class="activity-stats">
+            <div class="activity-stat-card">
+                <div class="activity-stat-icon">
+                    <i class="fas fa-sign-in-alt"></i>
+                </div>
+                <div class="activity-stat-value" id="totalLogins">0</div>
+                <div class="activity-stat-label">Total Logins</div>
+            </div>
+            
+            <div class="activity-stat-card">
+                <div class="activity-stat-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="activity-stat-value" id="totalPurchases">0</div>
+                <div class="activity-stat-label">Purchases</div>
+            </div>
+            
+            <div class="activity-stat-card">
+                <div class="activity-stat-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="activity-stat-value" id="failedAttempts">0</div>
+                <div class="activity-stat-label">Failed Attempts</div>
+            </div>
+            
+            <div class="activity-stat-card">
+                <div class="activity-stat-icon">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <div class="activity-stat-value" id="profileChanges">0</div>
+                <div class="activity-stat-label">Profile Changes</div>
+            </div>
+        </div>
+
+        <!-- Filters Bar -->
+        <div class="filters-bar">
+            <div class="filter-group">
+                <label class="filter-label">Activity Type</label>
+                <select id="activityTypeFilter" class="filter-select" onchange="filterActivities()">
+                    <option value="all">All Activities</option>
+                    <option value="login">Logins</option>
+                    <option value="purchase">Purchases</option>
+                    <option value="settings">Settings Changes</option>
+                    <option value="security">Security Events</option>
+                    <option value="profile">Profile Updates</option>
+                    <option value="system">System Events</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">User</label>
+                <select id="userFilter" class="filter-select" onchange="filterActivities()">
+                    <option value="all">All Users</option>
+                    <!-- Users will be loaded dynamically -->
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">Status</label>
+                <select id="statusFilter" class="filter-select" onchange="filterActivities()">
+                    <option value="all">All Status</option>
+                    <option value="success">Success</option>
+                    <option value="failed">Failed</option>
+                    <option value="warning">Warning</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">Date Range</label>
+                <div class="date-range">
+                    <input type="date" id="dateFrom" class="filter-select" onchange="filterActivities()">
+                    <input type="date" id="dateTo" class="filter-select" onchange="filterActivities()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Filters -->
+        <div class="activity-filters">
+            <div class="filter-chip active" onclick="toggleFilter('all')">
+                <i class="fas fa-list"></i> All
+            </div>
+            <div class="filter-chip" onclick="toggleFilter('today')">
+                <i class="fas fa-sun"></i> Today
+            </div>
+            <div class="filter-chip" onclick="toggleFilter('week')">
+                <i class="fas fa-calendar-week"></i> This Week
+            </div>
+            <div class="filter-chip" onclick="toggleFilter('month')">
+                <i class="fas fa-calendar-alt"></i> This Month
+            </div>
+            <div class="filter-chip" onclick="toggleFilter('security')">
+                <i class="fas fa-shield-alt"></i> Security
+            </div>
+            <div class="filter-chip" onclick="toggleFilter('system')">
+                <i class="fas fa-server"></i> System
+            </div>
+        </div>
+
+        <!-- Activity Summary -->
+        <div class="activity-summary">
+            <h3 style="color: var(--p); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+                <i class="fas fa-chart-bar"></i> Activity Summary
+            </h3>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">Most Active User</div>
+                    <div class="summary-value" id="mostActiveUser">-</div>
+                    <div class="summary-change change-up" id="activeUserCount">
+                        <i class="fas fa-user"></i> 0 activities
+                    </div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Peak Activity Time</div>
+                    <div class="summary-value" id="peakTime">-</div>
+                    <div class="summary-label">Average activities per hour</div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Success Rate</div>
+                    <div class="summary-value" id="successRate">0%</div>
+                    <div class="summary-change change-up" id="successChange">
+                        <i class="fas fa-arrow-up"></i> 0% from yesterday
+                    </div>
+                </div>
+                
+                <div class="summary-item">
+                    <div class="summary-label">Average Response Time</div>
+                    <div class="summary-value" id="responseTime">0ms</div>
+                    <div class="summary-change change-down" id="responseChange">
+                        <i class="fas fa-arrow-down"></i> 0% improvement
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity List Container -->
+        <div class="activity-list-container">
+            <div class="list-header">
+                <h3 class="header-title">
+                    <i class="fas fa-stream"></i> Recent Activities
+                </h3>
+                <div class="list-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="activitySearch" placeholder="Search activities..." onkeyup="searchActivities()">
+                    </div>
+                    <button class="btn" onclick="refreshActivities()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn btn-primary" onclick="exportActivities()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+            
+            <div class="activity-items" id="activityItems">
+                <!-- Activities will be loaded here -->
+            </div>
+            
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="export-section">
+            <h3 style="color: var(--p); margin-bottom: 20px;">
+                <i class="fas fa-file-export"></i> Export Activity Logs
+            </h3>
+            <p style="color: #8a9ba8; margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Export your activity logs in various formats for analysis, auditing, or backup purposes.
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn" onclick="exportAsCSV()">
+                    <i class="fas fa-file-csv"></i> Export as CSV
+                </button>
+                <button class="btn" onclick="exportAsJSON()">
+                    <i class="fas fa-code"></i> Export as JSON
+                </button>
+                <button class="btn" onclick="exportAsPDF()">
+                    <i class="fas fa-file-pdf"></i> Export as PDF
+                </button>
+                <button class="btn" onclick="scheduleExport()">
+                    <i class="fas fa-calendar-plus"></i> Schedule Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Details Modal -->
+    <div class="activity-modal" id="activityModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-info-circle"></i> Activity Details
+                </h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Activity details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal()">Close</button>
+                <button class="btn btn-primary" onclick="copyActivityDetails()">
+                    <i class="fas fa-copy"></i> Copy Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadActivityData();
+        });
+        
+        // Load all activity data
+        function loadActivityData() {
+            const username = localStorage.getItem('username') || 'User';
+            document.getElementById('activityUsername').textContent = username;
+            
+            // Initialize activities if not exists
+            if (!localStorage.getItem('activities')) {
+                generateDemoActivities();
+            }
+            
+            // Load filters
+            loadUserFilter();
+            
+            // Load data
+            updateActivityStats();
+            loadActivities();
+            updateActivitySummary();
+        }
+        
+        // Generate demo activities (for testing)
+        function generateDemoActivities() {
+            const demoActivities = [
+                {
+                    id: 'act_001',
+                    user: 'John Doe',
+                    userId: 'user_001',
+                    type: 'login',
+                    action: 'User logged in successfully',
+                    details: 'Login from Chrome on Windows 10',
+                    ip: '192.168.1.100',
+                    location: 'New York, US',
+                    status: 'success',
+                    timestamp: new Date(Date.now() - 3600000).toISOString(),
+                    duration: '150ms'
+                },
+                {
+                    id: 'act_002',
+                    user: 'Jane Smith',
+                    userId: 'user_002',
+                    type: 'purchase',
+                    action: 'Purchased "Premium Theme Pack"',
+                    details: 'Order ID: ORD-789123, Amount: ₹2,499',
+                    ip: '203.0.113.45',
+                    location: 'London, UK',
+                    status: 'success',
+                    timestamp: new Date(Date.now() - 7200000).toISOString(),
+                    duration: '320ms'
+                },
+                {
+                    id: 'act_003',
+                    user: 'Alex Johnson',
+                    userId: 'user_003',
+                    type: 'login',
+                    action: 'Failed login attempt',
+                    details: 'Invalid password entered 3 times',
+                    ip: '198.51.100.23',
+                    location: 'Sydney, AU',
+                    status: 'failed',
+                    timestamp: new Date(Date.now() - 10800000).toISOString(),
+                    duration: '90ms'
+                },
+                {
+                    id: 'act_004',
+                    user: 'System',
+                    userId: 'system',
+                    type: 'system',
+                    action: 'Database backup completed',
+                    details: 'Backup size: 245MB, Duration: 2m 15s',
+                    ip: '127.0.0.1',
+                    location: 'Server',
+                    status: 'success',
+                    timestamp: new Date(Date.now() - 14400000).toISOString(),
+                    duration: '2m 15s'
+                },
+                {
+                    id: 'act_005',
+                    user: 'Mike Wilson',
+                    userId: 'user_004',
+                    type: 'profile',
+                    action: 'Updated profile information',
+                    details: 'Changed email address and phone number',
+                    ip: '203.0.113.67',
+                    location: 'Toronto, CA',
+                    status: 'success',
+                    timestamp: new Date(Date.now() - 18000000).toISOString(),
+                    duration: '210ms'
+                },
+                {
+                    id: 'act_006',
+                    user: 'Sarah Brown',
+                    userId: 'user_005',
+                    type: 'settings',
+                    action: 'Changed account settings',
+                    details: 'Updated notification preferences and privacy settings',
+                    ip: '192.0.2.89',
+                    location: 'Berlin, DE',
+                    status: 'success',
+                    timestamp: new Date(Date.now() - 21600000).toISOString(),
+                    duration: '180ms'
+                },
+                {
+                    id: 'act_007',
+                    user: 'System',
+                    userId: 'system',
+                    type: 'security',
+                    action: 'Security alert: Multiple failed logins',
+                    details: 'IP 198.51.100.23 blocked for 15 minutes',
+                    ip: '127.0.0.1',
+                    location: 'Server',
+                    status: 'warning',
+                    timestamp: new Date(Date.now() - 25200000).toISOString(),
+                    duration: '50ms'
+                },
+                {
+                    id: 'act_008',
+                    user: 'David Lee',
+                    userId: 'user_006',
+                    type: 'purchase',
+                    action: 'Subscription renewed',
+                    details: 'Plan: Premium Annual, Amount: ₹9,999',
+                    ip: '203.0.113.12',
+                    location: 'Singapore, SG',
+                    status: 'success',
+                    timestamp: new Date(Date.now() - 28800000).toISOString(),
+                    duration: '280ms'
+                },
+                {
+                    id: 'act_009',
+                    user: 'Emily Chen',
+                    userId: 'user_007',
+                    type: 'login',
+                    action: 'User logged out',
+                    details: 'Session duration: 2 hours 15 minutes',
+                    ip: '192.0.2.45',
+                    location: 'Tokyo, JP',
+                    status: 'success',
+                    timestamp: new Date(Date.now() - 32400000).toISOString(),
+                    duration: '80ms'
+                },
+                {
+                    id: 'act_010',
+                    user: 'System',
+                    userId: 'system',
+                    type: 'system',
+                    action: 'Cache cleared',
+                    details: 'Freed 125MB of memory, Improved performance by 15%',
+                    ip: '127.0.0.1',
+                    location: 'Server',
+                    status: 'success',
+                    timestamp: new Date(Date.now() - 36000000).toISOString(),
+                    duration: '1m 30s'
+                }
+            ];
+            
+            localStorage.setItem('activities', JSON.stringify(demoActivities));
+        }
+        
+        // Load user filter options
+        function loadUserFilter() {
+            const activities = JSON.parse(localStorage.getItem('activities')) || [];
+            const users = [...new Set(activities.map(act => act.user))];
+            
+            const userFilter = document.getElementById('userFilter');
+            userFilter.innerHTML = '<option value="all">All Users</option>';
+            
+            users.forEach(user => {
+                if (user !== 'System') {
+                    userFilter.innerHTML += `<option value="${user}">${user}</option>`;
+                }
+            });
+            
+            userFilter.innerHTML += '<option value="system">System</option>';
+        }
+        
+        // Update activity statistics
+        function updateActivityStats() {
+            const activities = JSON.parse(localStorage.getItem('activities')) || [];
+            
+            // Count by type
+            const logins = activities.filter(a => a.type === 'login').length;
+            const purchases = activities.filter(a => a.type === 'purchase').length;
+            const failed = activities.filter(a => a.status === 'failed').length;
+            const profileChanges = activities.filter(a => a.type === 'profile').length;
+            
+            document.getElementById('totalLogins').textContent = logins;
+            document.getElementById('totalPurchases').textContent = purchases;
+            document.getElementById('failedAttempts').textContent = failed;
+            document.getElementById('profileChanges').textContent = profileChanges;
+        }
+        
+        // Update activity summary
+        function updateActivitySummary() {
+            const activities = JSON.parse(localStorage.getItem('activities')) || [];
+            
+            // Find most active user
+            const userCounts = {};
+            activities.forEach(act => {
+                if (act.user !== 'System') {
+                    userCounts[act.user] = (userCounts[act.user] || 0) + 1;
+                }
+            });
+            
+            let mostActiveUser = '-';
+            let maxActivities = 0;
+            
+            Object.entries(userCounts).forEach(([user, count]) => {
+                if (count > maxActivities) {
+                    mostActiveUser = user;
+                    maxActivities = count;
+                }
+            });
+            
+            document.getElementById('mostActiveUser').textContent = mostActiveUser;
+            document.getElementById('activeUserCount').innerHTML = `<i class="fas fa-user"></i> ${maxActivities} activities`;
+            
+            // Calculate success rate
+            const successCount = activities.filter(a => a.status === 'success').length;
+            const successRate = activities.length > 0 ? Math.round((successCount / activities.length) * 100) : 0;
+            document.getElementById('successRate').textContent = successRate + '%';
+            
+            // Demo data for other fields
+            document.getElementById('peakTime').textContent = '2:00 PM';
+            document.getElementById('responseTime').textContent = '180ms';
+        }
+        
+        // Load activities with filtering
+        function loadActivities() {
+            const activities = JSON.parse(localStorage.getItem('activities')) || [];
+            
+            // Get filter values
+            const typeFilter = document.getElementById('activityTypeFilter').value;
+            const userFilter = document.getElementById('userFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+            const searchTerm = document.getElementById('activitySearch').value.toLowerCase();
+            
+            // Filter activities
+            let filteredActivities = activities.filter(activity => {
+                // Type filter
+                if (typeFilter !== 'all' && activity.type !== typeFilter) return false;
+                
+                // User filter
+                if (userFilter !== 'all' && activity.user !== userFilter) return false;
+                
+                // Status filter
+                if (statusFilter !== 'all' && activity.status !== statusFilter) return false;
+                
+                // Date filter
+                if (dateFrom) {
+                    const activityDate = new Date(activity.timestamp).toISOString().split('T')[0];
+                    if (activityDate < dateFrom) return false;
+                }
+                
+                if (dateTo) {
+                    const activityDate = new Date(activity.timestamp).toISOString().split('T')[0];
+                    if (activityDate > dateTo) return false;
+                }
+                
+                // Search filter
+                if (searchTerm) {
+                    const searchText = activity.user.toLowerCase() + ' ' + 
+                                      activity.action.toLowerCase() + ' ' + 
+                                      activity.details.toLowerCase();
+                    if (!searchText.includes(searchTerm)) return false;
+                }
+                
+                return true;
+            });
+            
+            // Sort by timestamp (newest first)
+            filteredActivities.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            // Display activities
+            displayActivities(filteredActivities);
+        }
+        
+        // Display activities in the list
+        function displayActivities(activities) {
+            const container = document.getElementById('activityItems');
+            
+            if (activities.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>No Activities Found</h3>
+                        <p>No activities match your current filters.</p>
+                        <button class="btn btn-primary" onclick="clearFilters()" style="margin-top: 20px;">
+                            <i class="fas fa-filter"></i> Clear Filters
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Pagination
+            const itemsPerPage = 10;
+            const totalPages = Math.ceil(activities.length / itemsPerPage);
+            const currentPage = window.currentActivityPage || 1;
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageActivities = activities.slice(startIndex, endIndex);
+            
+            // Generate activity items
+            container.innerHTML = pageActivities.map(activity => {
+                // Get icon class based on type
+                let iconClass = '';
+                switch(activity.type) {
+                    case 'login': iconClass = 'icon-login'; break;
+                    case 'purchase': iconClass = 'icon-purchase'; break;
+                    case 'settings': iconClass = 'icon-settings'; break;
+                    case 'security': iconClass = 'icon-security'; break;
+                    case 'profile': iconClass = 'icon-profile'; break;
+                    case 'system': iconClass = 'icon-system'; break;
+                    default: iconClass = 'icon-system';
+                }
+                
+                // Get status class
+                let statusClass = '';
+                switch(activity.status) {
+                    case 'success': statusClass = 'status-success'; break;
+                    case 'failed': statusClass = 'status-failed'; break;
+                    case 'warning': statusClass = 'status-warning'; break;
+                }
+                
+                // Format time
+                const timeAgo = getTimeAgo(activity.timestamp);
+                
+                return `
+                    <div class="activity-item" onclick="showActivityDetails('${activity.id}')">
+                        <div class="activity-icon ${iconClass}">
+                            <i class="fas fa-${getActivityIcon(activity.type)}"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-header-row">
+                                <div class="activity-user">${activity.user}</div>
+                                <div class="activity-time">
+                                    <i class="fas fa-clock"></i> ${timeAgo}
+                                    <span class="activity-status ${statusClass}">${activity.status}</span>
+                                </div>
+                            </div>
+                            <div class="activity-action">${activity.action}</div>
+                            <div class="activity-details">${activity.details}</div>
+                            <div class="activity-details">
+                                <i class="fas fa-map-marker-alt"></i> ${activity.location}
+                                <span style="margin-left: 15px;">
+                                    <i class="fas fa-network-wired"></i> IP: <span class="activity-ip">${activity.ip}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Generate pagination
+            generatePagination(totalPages, currentPage);
+        }
+        
+        // Get activity icon
+        function getActivityIcon(type) {
+            switch(type) {
+                case 'login': return 'sign-in-alt';
+                case 'purchase': return 'shopping-cart';
+                case 'settings': return 'cog';
+                case 'security': return 'shield-alt';
+                case 'profile': return 'user-edit';
+                case 'system': return 'server';
+                default: return 'info-circle';
+            }
+        }
+        
+        // Get time ago
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const past = new Date(timestamp);
+            const diffMs = now - past;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins} minutes ago`;
+            if (diffHours < 24) return `${diffHours} hours ago`;
+            if (diffDays < 7) return `${diffDays} days ago`;
+            
+            return past.toLocaleDateString();
+        }
+        
+        // Generate pagination
+        function generatePagination(totalPages, currentPage) {
+            const container = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            
+            // Previous button
+            html += `
+                <button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+            
+            // Page numbers
+            const maxPagesToShow = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
+            let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+            
+            if (endPage - startPage + 1 < maxPagesToShow) {
+                startPage = Math.max(1, endPage - maxPagesToShow + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                html += `
+                    <button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+            
+            // Next button
+            html += `
+                <button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        // Go to page
+        function goToPage(page) {
+            window.currentActivityPage = page;
+            loadActivities();
+        }
+        
+        // Filter activities
+        function filterActivities() {
+            window.currentActivityPage = 1;
+            loadActivities();
+        }
+        
+        // Search activities
+        function searchActivities() {
+            window.currentActivityPage = 1;
+            loadActivities();
+        }
+        
+        // Toggle filter chip
+        function toggleFilter(filterType) {
+            // Update chip states
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Apply filter
+            switch(filterType) {
+                case 'today':
+                    const today = new Date().toISOString().split('T')[0];
+                    document.getElementById('dateFrom').value = today;
+                    document.getElementById('dateTo').value = today;
+                    break;
+                case 'week':
+                    const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+                    document.getElementById('dateFrom').value = weekAgo.toISOString().split('T')[0];
+                    document.getElementById('dateTo').value = new Date().toISOString().split('T')[0];
+                    break;
+                case 'month':
+                    const monthAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+                    document.getElementById('dateFrom').value = monthAgo.toISOString().split('T')[0];
+                    document.getElementById('dateTo').value = new Date().toISOString().split('T')[0];
+                    break;
+                case 'security':
+                    document.getElementById('activityTypeFilter').value = 'security';
+                    break;
+                case 'system':
+                    document.getElementById('activityTypeFilter').value = 'system';
+                    break;
+                default:
+                    document.getElementById('dateFrom').value = '';
+                    document.getElementById('dateTo').value = '';
+                    document.getElementById('activityTypeFilter').value = 'all';
+                    break;
+            }
+            
+            filterActivities();
+        }
+        
+        // Clear all filters
+        function clearFilters() {
+            document.getElementById('activityTypeFilter').value = 'all';
+            document.getElementById('userFilter').value = 'all';
+            document.getElementById('statusFilter').value = 'all';
+            document.getElementById('dateFrom').value = '';
+            document.getElementById('dateTo').value = '';
+            document.getElementById('activitySearch').value = '';
+            
+            // Reset filter chips
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            document.querySelector('.filter-chip').classList.add('active');
+            
+            filterActivities();
+        }
+        
+        // Refresh activities
+        function refreshActivities() {
+            showLoading('Refreshing activities...');
+            setTimeout(() => {
+                loadActivityData();
+                hideLoading();
+                showToast('Activities refreshed!', 'success');
+            }, 1000);
+        }
+        
+        // Show activity details
+        function showActivityDetails(activityId) {
+            const activities = JSON.parse(localStorage.getItem('activities')) || [];
+            const activity = activities.find(a => a.id === activityId);
+            
+            if (!activity) return;
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div style="margin-bottom: 25px;">
+                    <h4 style="color: var(--p); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-info-circle"></i> Activity Information
+                    </h4>
+                    <div style="background: rgba(0,0,0,0.2); border-radius: 10px; padding: 20px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div>
+                                <div style="color: #8a9ba8; font-size: 0.9rem;">User</div>
+                                <div style="color: var(--text); font-weight: 600;">${activity.user}</div>
+                            </div>
+                            <div>
+                                <div style="color: #8a9ba8; font-size: 0.9rem;">Activity Type</div>
+                                <div style="color: var(--text); font-weight: 600; text-transform: capitalize;">${activity.type}</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <div style="color: #8a9ba8; font-size: 0.9rem;">Action</div>
+                            <div style="color: var(--text); margin-top: 5px;">${activity.action}</div>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <div style="color: #8a9ba8; font-size: 0.9rem;">Details</div>
+                            <div style="color: var(--text); margin-top: 5px;">${activity.details}</div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div>
+                                <div style="color: #8a9ba8; font-size: 0.9rem;">IP Address</div>
+                                <div style="color: var(--text); font-family: monospace;">${activity.ip}</div>
+                            </div>
+                            <div>
+                                <div style="color: #8a9ba8; font-size: 0.9rem;">Location</div>
+                                <div style="color: var(--text;">${activity.location}</div>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <div style="color: #8a9ba8; font-size: 0.9rem;">Status</div>
+                                <div>
+                                    <span class="activity-status ${activity.status === 'success' ? 'status-success' : activity.status === 'failed' ? 'status-failed' : 'status-warning'}">
+                                        ${activity.status}
+                                    </span>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="color: #8a9ba8; font-size: 0.9rem;">Duration</div>
+                                <div style="color: var(--text);">${activity.duration}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 style="color: var(--p); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-calendar-alt"></i> Timestamp Information
+                    </h4>
+                    <div style="background: rgba(0,0,0,0.2); border-radius: 10px; padding: 20px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div>
+                                <div style="color: #8a9ba8; font-size: 0.9rem;">Exact Time</div>
+                                <div style="color: var(--text);">${new Date(activity.timestamp).toLocaleString()}</div>
+                            </div>
+                            <div>
+                                <div style="color: #8a9ba8; font-size: 0.9rem;">Time Ago</div>
+                                <div style="color: var(--text);">${getTimeAgo(activity.timestamp)}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Show modal
+            document.getElementById('activityModal').style.display = 'flex';
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('activityModal').style.display = 'none';
+        }
+        
+        // Copy activity details
+        function copyActivityDetails() {
+            const activities = JSON.parse(localStorage.getItem('activities')) || [];
+            const activityId = document.querySelector('#modalBody').dataset?.activityId;
+            const activity = activities.find(a => a.id === activityId);
+            
+            if (activity) {
+                const details = `
+User: ${activity.user}
+Action: ${activity.action}
+Details: ${activity.details}
+Type: ${activity.type}
+Status: ${activity.status}
+IP: ${activity.ip}
+Location: ${activity.location}
+Time: ${new Date(activity.timestamp).toLocaleString()}
+Duration: ${activity.duration}
+                `.trim();
+                
+                navigator.clipboard.writeText(details);
+                showToast('Activity details copied to clipboard!', 'success');
+            }
+        }
+        
+        // Export activities
+        function exportActivities() {
+            const activities = JSON.parse(localStorage.getItem('activities')) || [];
+            const currentFilters = {
+                type: document.getElementById('activityTypeFilter').value,
+                user: document.getElementById('userFilter').value,
+                status: document.getElementById('statusFilter').value,
+                dateFrom: document.getElementById('dateFrom').value,
+                dateTo: document.getElementById('dateTo').value
+            };
+            
+            // Filter activities with current filters
+            let filteredActivities = activities.filter(activity => {
+                if (currentFilters.type !== 'all' && activity.type !== currentFilters.type) return false;
+                if (currentFilters.user !== 'all' && activity.user !== currentFilters.user) return false;
+                if (currentFilters.status !== 'all' && activity.status !== currentFilters.status) return false;
+                
+                if (currentFilters.dateFrom) {
+                    const activityDate = new Date(activity.timestamp).toISOString().split('T')[0];
+                    if (activityDate < currentFilters.dateFrom) return false;
+                }
+                
+                if (currentFilters.dateTo) {
+                    const activityDate = new Date(activity.timestamp).toISOString().split('T')[0];
+                    if (activityDate > currentFilters.dateTo) return false;
+                }
+                
+                return true;
+            });
+            
+            // Show export options modal
+            showExportOptions(filteredActivities);
+        }
+        
+        // Export as CSV
+        function exportAsCSV() {
+            const activities = JSON.parse(localStorage.getItem('activities')) || [];
+            let csv = 'User,Action,Type,Status,IP,Location,Timestamp,Duration\n';
+            
+            activities.forEach(activity => {
+                csv += `"${activity.user}","${activity.action}","${activity.type}","${activity.status}","${activity.ip}","${activity.location}","${new Date(activity.timestamp).toLocaleString()}","${activity.duration}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `activity_logs_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            
+            showToast('Activities exported as CSV!', 'success');
+        }
+        
+        // Export as JSON
+        function exportAsJSON() {
+            const activities = JSON.parse(localStorage.getItem('activities')) || [];
+            const dataStr = JSON.stringify(activities, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `activity_logs_${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showToast('Activities exported as JSON!', 'success');
+        }
+        
+        // Export as PDF (demo)
+        function exportAsPDF() {
+            showToast('PDF export feature would require additional libraries', 'info');
+            // In real implementation, use jsPDF or similar library
+        }
+        
+        // Schedule export
+        function scheduleExport() {
+            showToast('Scheduling export...', 'info');
+            // In real implementation, would open scheduling modal
+        }
+        
+        // Show export options
+        function showExportOptions(activities) {
+            // This would show a modal with export format options
+            // For now, just show toast
+            showToast(`Ready to export ${activities.length} activities`, 'info');
+        }
+        
+        // Show loading
+        function showLoading(text) {
+            const container = document.getElementById('activityItems');
+            container.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <div>${text || 'Loading...'}</div>
+                </div>
+            `;
+        }
+        
+        // Hide loading
+        function hideLoading() {
+            // Loading is automatically hidden when activities are loaded
+        }
+        
+        // Toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            // Add styles
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--p)'};
+                color: #001018;
+                padding: 15px 20px;
+                border-radius: 10px;
+                margin-bottom: 10px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                animation: slideIn 0.3s ease;
+                min-width: 300px;
+                max-width: 400px;
+                z-index: 1000;
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        if (toast.parentElement) {
+                            toast.remove();
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+        
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

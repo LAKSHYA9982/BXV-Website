@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXV | Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Store specific styles */
+        .store-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .store-header {
+            margin-bottom: 40px;
+        }
+        
+        .store-title {
+            color: var(--p);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .store-subtitle {
+            color: #8a9ba8;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+        
+        /* Filter and Search Bar */
+        .store-controls {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 20px;
+            align-items: end;
+        }
+        
+        @media (max-width: 992px) {
+            .store-controls {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .store-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--p);
+        }
+        
+        .search-box input {
+            padding-left: 45px;
+            width: 100%;
+        }
+        
+        .filter-group select {
+            width: 100%;
+        }
+        
+        .sort-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Products Grid */
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        /* Product Card */
+        .product-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--p);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-badges {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 2;
+        }
+        
+        .badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .badge-new {
+            background: var(--p);
+            color: #001018;
+        }
+        
+        .badge-sale {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .badge-hot {
+            background: var(--warning);
+            color: #001018;
+        }
+        
+        .stock-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .stock-in {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .stock-limited {
+            background: rgba(255, 170, 0, 0.2);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+            animation: pulse 2s infinite;
+        }
+        
+        .stock-out {
+            background: rgba(255, 68, 68, 0.2);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+        
+        .product-image {
+            height: 180px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--p);
+            opacity: 0.5;
+        }
+        
+        .quick-view-btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        
+        .product-image:hover .quick-view-btn {
+            opacity: 1;
+        }
+        
+        .quick-view-btn i {
+            font-size: 2rem;
+            color: white;
+            background: var(--p);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-category {
+            color: var(--p);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .product-title {
+            margin: 10px 0;
+            font-size: 1.3rem;
+            line-height: 1.4;
+            height: 2.8em;
+            overflow: hidden;
+        }
+        
+        .product-description {
+            color: #8a9ba8;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            height: 4.5em;
+            overflow: hidden;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .stars {
+            color: #ffaa00;
+            display: inline-flex;
+            gap: 2px;
+        }
+        
+        .rating-count {
+            color: #8a9ba8;
+            font-size: 0.85rem;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--p);
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            opacity: 0.6;
+            font-size: 1.2rem;
+            color: #8a9ba8;
+        }
+        
+        .discount-percent {
+            background: var(--danger);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .product-actions .btn {
+            flex: 1;
+        }
+        
+        .wishlist-btn {
+            width: 45px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .wishlist-btn.active i {
+            color: var(--danger);
+        }
+        
+        /* Quick View Modal */
+        .quick-view-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .quick-view-content {
+            background: var(--card);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
+            border: 2px solid var(--p);
+            overflow: hidden;
+            position: relative;
+            animation: modalSlideUp 0.3s ease;
+        }
+        
+        @keyframes modalSlideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--danger);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            border: none;
+        }
+        
+        .quick-view-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .quick-view-body {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .quick-view-image {
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .quick-view-image img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+        }
+        
+        .quick-view-details {
+            padding: 40px;
+        }
+        
+        .qv-category {
+            color: var(--p);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .qv-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .qv-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .qv-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--p);
+            margin: 20px 0;
+        }
+        
+        .qv-stock {
+            margin: 20px 0;
+        }
+        
+        .qv-description {
+            color: #8a9ba8;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .qv-features {
+            margin: 25px 0;
+        }
+        
+        .qv-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .qv-features li {
+            margin-bottom: 10px;
+            color: #8a9ba8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .qv-features i {
+            color: var(--p);
+        }
+        
+        .qv-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .qv-actions .btn {
+            flex: 1;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .page-btn:hover {
+            border-color: var(--p);
+            color: var(--p);
+        }
+        
+        .page-btn.active {
+            background: var(--p);
+            color: #001018;
+            border-color: var(--p);
+        }
+        
+        /* No products message */
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .no-products i {
+            font-size: 4rem;
+            color: var(--p);
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+        
+        /* Loading overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border);
+            border-top-color: var(--p);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Reviews section in quick view */
+        .qv-reviews {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .review-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .reviewer {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .review-date {
+            color: #8a9ba8;
+            font-size: 0.85rem;
+        }
+        
+        /* Countdown timer on product */
+        .product-countdown {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .countdown-label {
+            font-size: 0.8rem;
+            color: var(--p);
+            margin-bottom: 5px;
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            font-family: monospace;
+        }
+        
+        .countdown-unit {
+            background: rgba(0, 207, 255, 0.2);
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-vault" style="font-size: 32px; color: #00cfff;"></i>
+            <b>BXV STORE</b>
+        </div>
+        
+        <nav>
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount" class="cart-badge" style="display: none;">0</span>
+            </a>
+            <a href="wishlist.html" class="cart-icon">
+                <i class="fas fa-heart"></i>
+                <span id="wishlistCount" class="cart-badge" style="display: none;">0</span>
+            </a>
+            <div class="user-dropdown">
+                <a href="profile.html" class="user-name">
+                    <i class="fas fa-user-circle"></i> <span id="storeUsername">Guest</span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="affiliate.html"><i class="fas fa-coins"></i> Affiliate</a>
+                    <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Store Container -->
+    <div class="store-container">
+        <!-- Store Header -->
+        <div class="store-header">
+            <h1 class="store-title">
+                <i class="fas fa-store"></i> Digital Products Store
+            </h1>
+            <p class="store-subtitle">
+                Browse our collection of premium digital products, tools, and services. 
+                All products come with instant delivery and 24/7 support.
+            </p>
+        </div>
+
+        <!-- Filter and Search Controls -->
+        <div class="store-controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="dark-input" 
+                    placeholder="Search products..."
+                    onkeyup="filterProducts()"
+                >
+            </div>
+            
+            <div class="filter-group">
+                <label style="display: block; margin-bottom: 8px; color: #9adfff; font-weight: 500;">
+                    <i class="fas fa-filter"></i> Category
+                </label>
+                <select id="categoryFilter" class="dark-input" onchange="filterProducts()">
+                    <option value="all">All Categories</option>
+                    <option value="discord">Discord Services</option>
+                    <option value="tools">Digital Tools</option>
+                    <option value="software">Software</option>
+                    <option value="accounts">Accounts</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label style="display: block; margin-bottom: 8px; color: #9adfff; font-weight: 500;">
+                    <i class="fas fa-box"></i> Stock Status
+                </label>
+                <select id="stockFilter" class="dark-input" onchange="filterProducts()">
+                    <option value="all">All Stock</option>
+                    <option value="in_stock">In Stock</option>
+                    <option value="limited">Limited Stock</option>
+                    <option value="out_of_stock">Out of Stock</option>
+                </select>
+            </div>
+            
+            <div class="sort-group">
+                <label style="display: block; margin-bottom: 8px; color: #9adfff; font-weight: 500;">
+                    <i class="fas fa-sort-amount-down"></i> Sort By
+                </label>
+                <select id="sortFilter" class="dark-input" onchange="filterProducts()">
+                    <option value="newest">Newest First</option>
+                    <option value="price_low">Price: Low to High</option>
+                    <option value="price_high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-container" id="productsGrid">
+            <!-- Products will be loaded here -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <!-- Pagination will be generated here -->
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="quick-view-modal" id="quickViewModal">
+        <div class="quick-view-content">
+            <button class="close-modal" onclick="closeQuickView()">&times;</button>
+            <div class="quick-view-body" id="quickViewBody">
+                <!-- Quick view content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div>Loading products...</div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script>
+        // Global variables
+        let allProducts = [];
+        let filteredProducts = [];
+        let currentPage = 1;
+        const productsPerPage = 12;
+        let userWishlist = [];
+
+        // Initialize store
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            const loggedIn = localStorage.getItem('loggedIn');
+            const username = localStorage.getItem('username');
+            
+            if (loggedIn && username) {
+                document.getElementById('storeUsername').textContent = username;
+            } else {
+                // Hide user dropdown for guests
+                document.querySelector('.user-dropdown').innerHTML = `
+                    <a href="login.html" class="user-name">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                `;
+            }
+            
+            // Load products
+            loadProducts();
+            
+            // Load user wishlist
+            loadWishlist();
+            
+            // Update cart and wishlist counts
+            updateHeaderCounts();
+        });
+
+        // Load products from localStorage
+        function loadProducts() {
+            showLoading(true);
+            
+            setTimeout(() => {
+                // Get products from localStorage or use default
+                allProducts = JSON.parse(localStorage.getItem('products')) || [];
+                
+                if (allProducts.length === 0) {
+                    // Create default products if none exist
+                    allProducts = createDefaultProducts();
+                    localStorage.setItem('products', JSON.stringify(allProducts));
+                }
+                
+                // Initialize filtered products
+                filteredProducts = [...allProducts];
+                
+                // Display products
+                displayProducts();
+                updatePagination();
+                
+                showLoading(false);
+            }, 500);
+        }
+
+        // Create default products
+        function createDefaultProducts() {
+            return [
+                {
+                    id: 1,
+                    name: "Discord Nitro 1 Year",
+                    category: "discord",
+                    description: "Full 1-year Discord Nitro subscription with all perks including HD streaming, custom emojis, and server boosts.",
+                    price: "$49.99",
+                    originalPrice: "$99.99",
+                    stock: "in_stock",
+                    stockText: "In Stock",
+                    rating: 4.8,
+                    reviewCount: 124,
+                    tags: ["new", "hot"],
+                    features: ["1 Year Subscription", "HD Streaming", "Custom Emojis", "Server Boosts", "Global Smiles"],
+                    image: "discord"
+                },
+                {
+                    id: 2,
+                    "name": "VPN Lifetime Access",
+                    category: "tools",
+                    description: "Lifetime access to premium VPN service with unlimited bandwidth and 500+ servers worldwide.",
+                    price: "$149.99",
+                    originalPrice: "$299.99",
+                    stock: "limited",
+                    stockText: "Limited Stock",
+                    rating: 4.5,
+                    reviewCount: 89,
+                    tags: ["sale"],
+                    features: ["Lifetime Access", "500+ Servers", "No Logs", "Unlimited Bandwidth", "24/7 Support"],
+                    image: "vpn"
+                },
+                {
+                    id: 3,
+                    name: "Premium Bot Setup",
+                    category: "discord",
+                    description: "Custom Discord bot with premium features including moderation, music, and custom commands.",
+                    price: "$99.99",
+                    stock: "in_stock",
+                    stockText: "In Stock",
+                    rating: 4.9,
+                    reviewCount: 67,
+                    tags: ["hot"],
+                    features: ["Custom Bot", "Moderation Tools", "Music System", "Custom Commands", "24/7 Hosting"],
+                    image: "bot"
+                },
+                {
+                    id: 4,
+                    name: "SEO Toolkit Pro",
+                    category: "tools",
+                    description: "Complete SEO optimization toolkit for websites including keyword research and analytics.",
+                    price: "$79.99",
+                    originalPrice: "$149.99",
+                    stock: "limited",
+                    stockText: "Limited Stock",
+                    rating: 4.3,
+                    reviewCount: 45,
+                    tags: ["sale"],
+                    features: ["Keyword Research", "Backlink Analysis", "Rank Tracking", "Competitor Analysis", "Reports"],
+                    image: "seo"
+                },
+                {
+                    id: 5,
+                    name: "Crypto Trading Bot",
+                    category: "software",
+                    description: "AI-powered cryptocurrency trading bot with automated strategies and real-time analysis.",
+                    price: "$199.99",
+                    stock: "in_stock",
+                    stockText: "In Stock",
+                    rating: 4.7,
+                    reviewCount: 203,
+                    tags: ["new", "hot"],
+                    features: ["AI Powered", "Multiple Exchanges", "Real-time Analysis", "Risk Management", "24/7 Trading"],
+                    image: "crypto"
+                },
+                {
+                    id: 6,
+                    name: "Spotify Premium 6 Months",
+                    category: "accounts",
+                    description: "6 months of Spotify Premium with ad-free music, offline downloads, and unlimited skips.",
+                    price: "$29.99",
+                    originalPrice: "$59.99",
+                    stock: "limited",
+                    stockText: "Limited Stock",
+                    rating: 4.6,
+                    reviewCount: 312,
+                    tags: ["sale"],
+                    features: ["6 Months", "Ad-free Music", "Offline Downloads", "Unlimited Skips", "High Quality"],
+                    image: "spotify"
+                },
+                {
+                    id: 7,
+                    name: "Windows 11 Pro License",
+                    category: "software",
+                    description: "Genuine Windows 11 Pro license key with lifetime activation and free updates.",
+                    price: "$39.99",
+                    originalPrice: "$199.99",
+                    stock: "in_stock",
+                    stockText: "In Stock",
+                    rating: 4.8,
+                    reviewCount: 567,
+                    tags: ["sale", "hot"],
+                    features: ["Genuine License", "Lifetime Activation", "Free Updates", "Digital Delivery", "Support"],
+                    image: "windows"
+                },
+                {
+                    id: 8,
+                    name: "YouTube Monetization Guide",
+                    category: "tools",
+                    description: "Complete guide to monetizing YouTube channels with strategies that actually work.",
+                    price: "$49.99",
+                    stock: "in_stock",
+                    stockText: "In Stock",
+                    rating: 4.4,
+                    reviewCount: 78,
+                    tags: ["new"],
+                    features: ["Complete Guide", "Proven Strategies", "Case Studies", "Templates", "Updates"],
+                    image: "youtube"
+                },
+                {
+                    id: 9,
+                    name: "Server Booster Pack x3",
+                    category: "discord",
+                    description: "Pack of 3 Discord server boosts valid for 1 month each. Boost your server's features!",
+                    price: "$29.99",
+                    stock: "in_stock",
+                    stockText: "In Stock",
+                    rating: 4.9,
+                    reviewCount: 234,
+                    tags: ["hot"],
+                    features: ["3 Boosts", "1 Month Each", "Instant Delivery", "Server Perks", "Support"],
+                    image: "booster"
+                },
+                {
+                    id: 10,
+                    name: "Adobe Creative Cloud 1 Year",
+                    category: "software",
+                    description: "1-year subscription to Adobe Creative Cloud including Photoshop, Premiere Pro, and more.",
+                    price: "$199.99",
+                    originalPrice: "$599.99",
+                    stock: "limited",
+                    stockText: "Limited Stock",
+                    rating: 4.7,
+                    reviewCount: 156,
+                    tags: ["sale", "hot"],
+                    features: ["1 Year Access", "All Apps", "Cloud Storage", "Updates", "Support"],
+                    image: "adobe"
+                },
+                {
+                    id: 11,
+                    name: "Netflix Premium 4K 6 Months",
+                    category: "accounts",
+                    description: "6 months of Netflix Premium with 4K streaming, 4 screens, and offline downloads.",
+                    price: "$59.99",
+                    originalPrice: "$119.99",
+                    stock: "limited",
+                    stockText: "Limited Stock",
+                    rating: 4.8,
+                    reviewCount: 289,
+                    tags: ["sale"],
+                    features: ["6 Months", "4K Streaming", "4 Screens", "Offline Downloads", "Ad-free"],
+                    image: "netflix"
+                },
+                {
+                    id: 12,
+                    name: "Custom Discord Server Setup",
+                    category: "discord",
+                    description: "Professional Discord server setup with custom roles, channels, bots, and configuration.",
+                    price: "$149.99",
+                    stock: "in_stock",
+                    stockText: "In Stock",
+                    rating: 4.9,
+                    reviewCount: 92,
+                    tags: ["new"],
+                    features: ["Custom Setup", "Roles & Channels", "Bots Configuration", "Security Setup", "Training"],
+                    image: "server"
+                }
+            ];
+        }
+
+        // Display products
+        function displayProducts() {
+            const container = document.getElementById('productsGrid');
+            if (!container) return;
+
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const productsToShow = filteredProducts.slice(startIndex, endIndex);
+
+            if (productsToShow.length === 0) {
+                container.innerHTML = `
+                    <div class="no-products">
+                        <i class="fas fa-search"></i>
+                        <h3>No products found</h3>
+                        <p>Try adjusting your search or filter to find what you're looking for.</p>
+                        <button class="btn btn-primary" onclick="resetFilters()" style="margin-top: 20px;">
+                            <i class="fas fa-redo"></i> Reset Filters
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = productsToShow.map(product => `
+                <div class="product-card" data-id="${product.id}">
+                    <div class="product-badges">
+                        ${product.tags && product.tags.includes('new') ? '<span class="badge badge-new">New</span>' : ''}
+                        ${product.tags && product.tags.includes('sale') ? '<span class="badge badge-sale">Sale</span>' : ''}
+                        ${product.tags && product.tags.includes('hot') ? '<span class="badge badge-hot">Hot</span>' : ''}
+                    </div>
+                    
+                    <div class="stock-badge ${getStockClass(product.stock)}">
+                        <i class="fas fa-${getStockIcon(product.stock)}"></i> ${product.stockText}
+                    </div>
+                    
+                    <div class="product-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-${getCategoryIcon(product.category)}"></i>
+                        </div>
+                        <div class="quick-view-btn" onclick="openQuickView(${product.id})">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="product-category">
+                        <i class="fas fa-${getCategoryIcon(product.category)}"></i>
+                        ${getCategoryName(product.category)}
+                    </div>
+                    
+                    <h3 class="product-title">${product.name}</h3>
+                    
+                    <p class="product-description">${product.description}</p>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            ${generateStars(product.rating)}
+                        </div>
+                        <span class="rating-count">${product.rating}/5 (${product.reviewCount})</span>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="current-price">${product.price}</span>
+                        ${product.originalPrice ? `
+                            <span class="original-price">${product.originalPrice}</span>
+                            <span class="discount-percent">
+                                ${calculateDiscount(product.price, product.originalPrice)}% OFF
+                            </span>
+                        ` : ''}
+                    </div>
+                    
+                    ${product.stock === 'limited' ? `
+                        <div class="product-countdown">
+                            <div class="countdown-label">Limited Time Offer</div>
+                            <div class="countdown-timer" id="countdown-${product.id}">
+                                <span class="countdown-unit">03</span>:<span class="countdown-unit">12</span>:<span class="countdown-unit">45</span>
+                            </div>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="product-actions">
+                        <button class="btn wishlist-btn ${isInWishlist(product.id) ? 'active' : ''}" 
+                                onclick="toggleWishlist(${product.id})">
+                            <i class="${isInWishlist(product.id) ? 'fas' : 'far'} fa-heart"></i>
+                        </button>
+                        <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Start countdown timers for limited stock items
+            productsToShow.forEach(product => {
+                if (product.stock === 'limited') {
+                    startProductCountdown(product.id);
+                }
+            });
+        }
+
+        // Filter products based on search and filters
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const stock = document.getElementById('stockFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            filteredProducts = allProducts.filter(product => {
+                // Search filter
+                const matchesSearch = searchTerm === '' || 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.description.toLowerCase().includes(searchTerm) ||
+                    product.category.toLowerCase().includes(searchTerm);
+
+                // Category filter
+                const matchesCategory = category === 'all' || product.category === category;
+
+                // Stock filter
+                let matchesStock = true;
+                if (stock === 'in_stock') matchesStock = product.stock === 'in_stock';
+                else if (stock === 'limited') matchesStock = product.stock === 'limited';
+                else if (stock === 'out_of_stock') matchesStock = product.stock === 'out_of_stock';
+
+                return matchesSearch && matchesCategory && matchesStock;
+            });
+
+            // Sort products
+            sortProducts(sort);
+
+            // Reset to first page
+            currentPage = 1;
+            
+            // Update display
+            displayProducts();
+            updatePagination();
+        }
+
+        // Sort products
+        function sortProducts(sortType) {
+            switch(sortType) {
+                case 'price_low':
+                    filteredProducts.sort((a, b) => extractPrice(a.price) - extractPrice(b.price));
+                    break;
+                case 'price_high':
+                    filteredProducts.sort((a, b) => extractPrice(b.price) - extractPrice(a.price));
+                    break;
+                case 'name':
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'rating':
+                    filteredProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'newest':
+                default:
+                    filteredProducts.sort((a, b) => b.id - a.id);
+                    break;
+            }
+        }
+
+        // Update pagination
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            const paginationEl = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                paginationEl.innerHTML = '';
+                return;
+            }
+
+            let paginationHTML = '';
+            
+            // Previous button
+            paginationHTML += `
+                <button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" 
+                        onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+
+            // Page numbers
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                paginationHTML += `
+                    <button class="page-btn ${i === currentPage ? 'active' : ''}" 
+                            onclick="changePage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+
+            // Next button
+            paginationHTML += `
+                <button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" 
+                        onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+
+            paginationEl.innerHTML = paginationHTML;
+        }
+
+        // Change page
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            
+            if (page < 1 || page > totalPages) return;
+            
+            currentPage = page;
+            displayProducts();
+            updatePagination();
+            
+            // Scroll to top of products
+            document.querySelector('.products-container').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Open quick view modal
+        function openQuickView(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('quickViewModal');
+            const body = document.getElementById('quickViewBody');
+
+            body.innerHTML = `
+                <div class="quick-view-image">
+                    <div class="image-placeholder" style="width: 100%; height: 100%;">
+                        <i class="fas fa-${getCategoryIcon(product.category)}" style="font-size: 8rem;"></i>
+                    </div>
+                </div>
+                <div class="quick-view-details">
+                    <div class="qv-category">
+                        <i class="fas fa-${getCategoryIcon(product.category)}"></i>
+                        ${getCategoryName(product.category)}
+                    </div>
+                    <h2 class="qv-title">${product.name}</h2>
+                    
+                    <div class="qv-rating">
+                        <div class="stars" style="font-size: 1.2rem;">
+                            ${generateStars(product.rating)}
+                        </div>
+                        <span style="color: #8a9ba8;">${product.rating}/5 (${product.reviewCount} reviews)</span>
+                    </div>
+                    
+                    <div class="qv-stock">
+                        <span class="stock-badge ${getStockClass(product.stock)}">
+                            <i class="fas fa-${getStockIcon(product.stock)}"></i> ${product.stockText}
+                        </span>
+                    </div>
+                    
+                    <div class="qv-price">
+                        ${product.price}
+                        ${product.originalPrice ? `
+                            <span style="font-size: 1.5rem; color: #8a9ba8; text-decoration: line-through; margin-left: 10px;">
+                                ${product.originalPrice}
+                            </span>
+                            <span style="background: var(--danger); color: white; padding: 3px 8px; border-radius: 12px; font-size: 0.9rem; margin-left: 10px;">
+                                ${calculateDiscount(product.price, product.originalPrice)}% OFF
+                            </span>
+                        ` : ''}
+                    </div>
+                    
+                    <p class="qv-description">${product.description}</p>
+                    
+                    <div class="qv-features">
+                        <h4 style="color: var(--p); margin-bottom: 15px;">
+                            <i class="fas fa-check-circle"></i> Features
+                        </h4>
+                        <ul>
+                            ${product.features ? product.features.map(feature => `
+                                <li><i class="fas fa-check"></i> ${feature}</li>
+                            `).join('') : '<li>No features listed</li>'}
+                        </ul>
+                    </div>
+                    
+                    ${product.stock === 'limited' ? `
+                        <div style="background: rgba(255,170,0,0.1); padding: 15px; border-radius: 10px; margin: 20px 0; border: 1px solid var(--warning);">
+                            <div style="display: flex; align-items: center; gap: 10px; color: var(--warning); margin-bottom: 10px;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <strong>Limited Stock Available!</strong>
+                            </div>
+                            <div style="color: #8a9ba8; font-size: 0.9rem;">
+                                Only a few items left in stock. Order now to avoid disappointment.
+                            </div>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="qv-actions">
+                        <button class="btn wishlist-btn ${isInWishlist(product.id) ? 'active' : ''}" 
+                                onclick="toggleWishlist(${product.id}); closeQuickView();" style="width: 60px;">
+                            <i class="${isInWishlist(product.id) ? 'fas' : 'far'} fa-heart"></i>
+                        </button>
+                        <button class="btn btn-primary" onclick="addToCart(${product.id}); closeQuickView();">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-secondary" onclick="buyNow(${product.id}); closeQuickView();">
+                            <i class="fas fa-bolt"></i> Buy Now
+                        </button>
+                    </div>
+                    
+                    <div class="qv-reviews">
+                        <h4 style="color: var(--p); margin-bottom: 15px;">
+                            <i class="fas fa-star"></i> Customer Reviews
+                        </h4>
+                        <div class="review-item">
+                            <div class="review-header">
+                                <span class="reviewer">Alex Johnson</span>
+                                <span class="review-date">2 days ago</span>
+                            </div>
+                            <div class="stars" style="margin: 5px 0;">
+                                ${generateStars(5)}
+                            </div>
+                            <p style="color: #8a9ba8; font-size: 0.9rem;">
+                                "Excellent product! Works exactly as described. Instant delivery and great support."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close quick view modal
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) {
+                showToast('Product not found', 'error');
+                return;
+            }
+
+            if (product.stock === 'out_of_stock') {
+                showToast('This product is out of stock', 'error');
+                return;
+            }
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Check if product already in cart
+            const existingIndex = cart.findIndex(item => item.id === productId);
+            
+            if (existingIndex > -1) {
+                // Increase quantity
+                cart[existingIndex].quantity = (cart[existingIndex].quantity || 1) + 1;
+                showToast(`Increased quantity of ${product.name}`, 'info');
+            } else {
+                // Add new item
+                cart.push({
+                    ...product,
+                    quantity: 1,
+                    addedAt: new Date().toISOString()
+                });
+                showToast(`${product.name} added to cart!`, 'success');
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateHeaderCounts();
+            
+            // Log activity
+            const username = localStorage.getItem('username');
+            if (username) {
+                logActivity(username, 'ADD_TO_CART', product.name);
+            }
+        }
+
+        // Buy now (add to cart and redirect to checkout)
+        function buyNow(productId) {
+            addToCart(productId);
+            setTimeout(() => {
+                window.location.href = 'cart.html';
+            }, 500);
+        }
+
+        // Toggle wishlist
+        function toggleWishlist(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const existingIndex = wishlist.findIndex(item => item.id === productId);
+
+            if (existingIndex > -1) {
+                // Remove from wishlist
+                wishlist.splice(existingIndex, 1);
+                showToast(`${product.name} removed from wishlist`, 'info');
+            } else {
+                // Add to wishlist
+                wishlist.push({
+                    ...product,
+                    addedAt: new Date().toISOString()
+                });
+                showToast(`${product.name} added to wishlist!`, 'success');
+            }
+
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            updateHeaderCounts();
+            loadWishlist();
+            
+            // Update UI
+            const wishlistBtn = document.querySelector(`[onclick="toggleWishlist(${productId})"]`);
+            if (wishlistBtn) {
+                const icon = wishlistBtn.querySelector('i');
+                if (existingIndex > -1) {
+                    wishlistBtn.classList.remove('active');
+                    icon.className = 'far fa-heart';
+                } else {
+                    wishlistBtn.classList.add('active');
+                    icon.className = 'fas fa-heart';
+                }
+            }
+            
+            // Log activity
+            const username = localStorage.getItem('username');
+            if (username) {
+                logActivity(username, existingIndex > -1 ? 'REMOVE_FROM_WISHLIST' : 'ADD_TO_WISHLIST', product.name);
+            }
+        }
+
+        // Load user wishlist
+        function loadWishlist() {
+            userWishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        }
+
+        // Check if product is in wishlist
+        function isInWishlist(productId) {
+            return userWishlist.some(item => item.id === productId);
+        }
+
+        // Update header counts
+        function updateHeaderCounts() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            const cartCount = document.getElementById('cartCount');
+            const wishlistCount = document.getElementById('wishlistCount');
+            
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+                cartCount.style.display = cart.length > 0 ? 'flex' : 'none';
+            }
+            
+            if (wishlistCount) {
+                wishlistCount.textContent = wishlist.length;
+                wishlistCount.style.display = wishlist.length > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = 'all';
+            document.getElementById('stockFilter').value = 'all';
+            document.getElementById('sortFilter').value = 'newest';
+            filterProducts();
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userName');
+            showToast('Logged out successfully', 'info');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+
+        // Log activity
+        function logActivity(username, action, details) {
+            const activityLogs = JSON.parse(localStorage.getItem('activityLogs')) || [];
+            activityLogs.push({
+                username: username,
+                action: action,
+                details: details,
+                timestamp: new Date().toISOString(),
+                ip: 'N/A'
+            });
+            
+            // Keep only last 100 activities
+            if (activityLogs.length > 100) {
+                activityLogs.shift();
+            }
+            
+            localStorage.setItem('activityLogs', JSON.stringify(activityLogs));
+        }
+
+        // Show loading overlay
+        function showLoading(show) {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.style.display = show ? 'flex' : 'none';
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            // Remove existing toasts
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+
+        // Helper functions
+        function getCategoryIcon(category) {
+            const icons = {
+                'discord': 'robot',
+                'tools': 'toolbox',
+                'software': 'desktop',
+                'accounts': 'user-circle'
+            };
+            return icons[category] || 'box';
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'discord': 'Discord Services',
+                'tools': 'Digital Tools',
+                'software': 'Software',
+                'accounts': 'Accounts'
+            };
+            return names[category] || 'Other';
+        }
+
+        function getStockClass(stock) {
+            const classes = {
+                'in_stock': 'stock-in',
+                'limited': 'stock-limited',
+                'out_of_stock': 'stock-out'
+            };
+            return classes[stock] || 'stock-in';
+        }
+
+        function getStockIcon(stock) {
+            const icons = {
+                'in_stock': 'check-circle',
+                'limited': 'exclamation-triangle',
+                'out_of_stock': 'times-circle'
+            };
+            return icons[stock] || 'check-circle';
+        }
+
+        function generateStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        function extractPrice(priceString) {
+            return parseFloat(priceString.replace('$', '').replace(',', '')) || 0;
+        }
+
+        function calculateDiscount(current, original) {
+            const currentPrice = extractPrice(current);
+            const originalPrice = extractPrice(original);
+            
+            if (originalPrice <= 0) return 0;
+            
+            const discount = ((originalPrice - currentPrice) / originalPrice) * 100;
+            return Math.round(discount);
+        }
+
+        function startProductCountdown(productId) {
+            // Simulate countdown timer
+            const timerEl = document.getElementById(`countdown-${productId}`);
+            if (!timerEl) return;
+
+            let hours = 3;
+            let minutes = 12;
+            let seconds = 45;
+
+            function updateTimer() {
+                const units = timerEl.querySelectorAll('.countdown-unit');
+                if (units.length === 3) {
+                    units[0].textContent = hours.toString().padStart(2, '0');
+                    units[1].textContent = minutes.toString().padStart(2, '0');
+                    units[2].textContent = seconds.toString().padStart(2, '0');
+                }
+                
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                    if (minutes < 0) {
+                        minutes = 59;
+                        hours--;
+                        if (hours < 0) {
+                            hours = 0;
+                            minutes = 0;
+                            seconds = 0;
+                            clearInterval(timerInterval);
+                        }
+                    }
+                }
+            }
+
+            // Update immediately
+            updateTimer();
+            
+            // Update every second
+            const timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('quickViewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeQuickView();
+            }
+        });
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeQuickView();
+            }
+        });
+    </script>
+</body>
+</html>

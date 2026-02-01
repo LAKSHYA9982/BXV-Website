@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXV | Create Account</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Register page specific styles */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(5, 11, 16, 0.9), rgba(0, 31, 63, 0.9));
+            padding: 20px;
+        }
+        
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .register-box {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .register-logo i {
+            font-size: 3.5rem;
+            color: var(--p);
+            filter: drop-shadow(0 0 15px var(--p));
+            margin-bottom: 15px;
+        }
+        
+        .register-title {
+            color: var(--p);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .register-subtitle {
+            color: #8a9ba8;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #9adfff;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--p);
+        }
+        
+        .input-with-icon input,
+        .input-with-icon select {
+            padding-left: 45px;
+            width: 100%;
+        }
+        
+        .password-strength {
+            margin-top: 5px;
+            font-size: 0.85rem;
+        }
+        
+        .strength-meter {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.3s, background 0.3s;
+        }
+        
+        .strength-weak {
+            background: var(--danger);
+            width: 33%;
+        }
+        
+        .strength-medium {
+            background: var(--warning);
+            width: 66%;
+        }
+        
+        .strength-strong {
+            background: var(--success);
+            width: 100%;
+        }
+        
+        .terms-group {
+            margin: 25px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .terms-checkbox input[type="checkbox"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--p);
+        }
+        
+        .terms-text {
+            font-size: 0.9rem;
+            color: #8a9ba8;
+            line-height: 1.5;
+        }
+        
+        .terms-text a {
+            color: var(--p);
+            text-decoration: none;
+        }
+        
+        .terms-text a:hover {
+            text-decoration: underline;
+        }
+        
+        .referral-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 207, 255, 0.05);
+            border-radius: 10px;
+            border: 1px dashed var(--p);
+        }
+        
+        .referral-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--p);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .referral-note {
+            font-size: 0.85rem;
+            color: #8a9ba8;
+            margin-top: 5px;
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #8a9ba8;
+            font-size: 0.95rem;
+        }
+        
+        .login-link a {
+            color: var(--p);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .bonus-info {
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            text-align: center;
+        }
+        
+        .bonus-info i {
+            color: var(--success);
+            margin-right: 8px;
+        }
+        
+        .back-to-login {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: var(--p);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .back-to-login:hover {
+            color: #9adfff;
+        }
+        
+        /* Password toggle */
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--p);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .register-box {
+                padding: 30px 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .register-title {
+                font-size: 1.8rem;
+            }
+            
+            .back-to-login {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+                justify-content: center;
+            }
+            
+            body {
+                padding-top: 40px;
+            }
+        }
+        
+        /* Loading animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Validation styles */
+        .valid {
+            border-color: var(--success) !important;
+        }
+        
+        .invalid {
+            border-color: var(--danger) !important;
+        }
+        
+        .validation-message {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .valid-message {
+            color: var(--success);
+        }
+        
+        .invalid-message {
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Login Link -->
+    <a href="login.html" class="back-to-login">
+        <i class="fas fa-arrow-left"></i> Back to Login
+    </a>
+
+    <!-- Register Container -->
+    <div class="register-container">
+        <div class="register-box">
+            <!-- Header -->
+            <div class="register-header">
+                <div class="register-logo">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1 class="register-title">JOIN THE VAULT</h1>
+                <p class="register-subtitle">Create your account to access premium services</p>
+            </div>
+            
+            <!-- Registration Form -->
+            <form id="registerForm" onsubmit="return false;">
+                <!-- Name Row -->
+                <div class="form-row">
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-user"></i> First Name
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input 
+                                type="text" 
+                                id="firstName" 
+                                class="dark-input" 
+                                placeholder="Enter first name"
+                                required
+                            >
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-user"></i> Last Name
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input 
+                                type="text" 
+                                id="lastName" 
+                                class="dark-input" 
+                                placeholder="Enter last name"
+                                required
+                            >
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Username -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-at"></i> Username
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user-circle"></i>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            class="dark-input" 
+                            placeholder="Choose a username"
+                            required
+                            minlength="3"
+                            maxlength="20"
+                            oninput="checkUsernameAvailability()"
+                        >
+                    </div>
+                    <div id="usernameValidation" class="validation-message"></div>
+                </div>
+                
+                <!-- Email -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            class="dark-input" 
+                            placeholder="Enter your email"
+                            required
+                            oninput="validateEmail()"
+                        >
+                    </div>
+                    <div id="emailValidation" class="validation-message"></div>
+                </div>
+                
+                <!-- Password -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-key"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="dark-input" 
+                            placeholder="Create a strong password"
+                            required
+                            minlength="6"
+                            oninput="checkPasswordStrength()"
+                        >
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div id="passwordStrengthText">Password strength: None</div>
+                        <div class="strength-meter">
+                            <div id="passwordStrengthBar" class="strength-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Confirm Password -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-lock"></i> Confirm Password
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-key"></i>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            class="dark-input" 
+                            placeholder="Confirm your password"
+                            required
+                            oninput="checkPasswordMatch()"
+                        >
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div id="passwordMatchValidation" class="validation-message"></div>
+                </div>
+                
+                <!-- Referral Code (Optional) -->
+                <div class="referral-section">
+                    <div class="referral-label">
+                        <i class="fas fa-gift"></i> Referral Code (Optional)
+                    </div>
+                    <div class="input-with-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                        <input 
+                            type="text" 
+                            id="referralCode" 
+                            class="dark-input" 
+                            placeholder="Enter referral code if you have one"
+                        >
+                    </div>
+                    <div class="referral-note">
+                        Get 100 bonus coins when you use a referral code!
+                    </div>
+                </div>
+                
+                <!-- Welcome Bonus -->
+                <div class="bonus-info">
+                    <i class="fas fa-coins"></i>
+                    <strong>Welcome Bonus:</strong> Get 100 coins instantly upon registration!
+                </div>
+                
+                <!-- Terms and Conditions -->
+                <div class="terms-group">
+                    <label class="terms-checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <span class="terms-text">
+                            I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and 
+                            <a href="#" onclick="showPrivacy()">Privacy Policy</a>. I understand that 
+                            all activities are logged for security purposes.
+                        </span>
+                    </label>
+                </div>
+                
+                <!-- Register Button -->
+                <button type="button" class="btn btn-primary register-btn" onclick="register()" id="registerBtn">
+                    <i class="fas fa-user-plus"></i> CREATE ACCOUNT
+                </button>
+                
+                <!-- Already have account -->
+                <div class="login-link">
+                    Already have an account? <a href="login.html">Sign in here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for referral code in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const refCode = urlParams.get('ref');
+            if (refCode) {
+                document.getElementById('referralCode').value = refCode;
+                showToast(`Referral code applied: ${refCode}`, 'info');
+            }
+            
+            // Set focus to first name
+            document.getElementById('firstName').focus();
+        });
+        
+        // Toggle password visibility
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const toggleBtn = field.nextElementSibling;
+            const icon = toggleBtn.querySelector('i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                field.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+        
+        // Check password strength
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthBar = document.getElementById('passwordStrengthBar');
+            const strengthText = document.getElementById('passwordStrengthText');
+            
+            let strength = 0;
+            let text = 'Password strength: ';
+            
+            // Check length
+            if (password.length >= 8) strength += 1;
+            
+            // Check for lowercase
+            if (/[a-z]/.test(password)) strength += 1;
+            
+            // Check for uppercase
+            if (/[A-Z]/.test(password)) strength += 1;
+            
+            // Check for numbers
+            if (/[0-9]/.test(password)) strength += 1;
+            
+            // Check for special characters
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            
+            // Update UI
+            strengthBar.className = 'strength-fill';
+            
+            if (strength <= 1) {
+                strengthBar.classList.add('strength-weak');
+                text += 'Weak';
+            } else if (strength <= 3) {
+                strengthBar.classList.add('strength-medium');
+                text += 'Medium';
+            } else {
+                strengthBar.classList.add('strength-strong');
+                text += 'Strong';
+            }
+            
+            strengthText.textContent = text;
+        }
+        
+        // Check password match
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const validationEl = document.getElementById('passwordMatchValidation');
+            
+            if (!confirmPassword) {
+                validationEl.innerHTML = '';
+                validationEl.className = 'validation-message';
+                return;
+            }
+            
+            if (password === confirmPassword) {
+                validationEl.innerHTML = '<i class="fas fa-check-circle"></i> Passwords match';
+                validationEl.className = 'validation-message valid-message';
+                document.getElementById('confirmPassword').classList.add('valid');
+                document.getElementById('confirmPassword').classList.remove('invalid');
+            } else {
+                validationEl.innerHTML = '<i class="fas fa-times-circle"></i> Passwords do not match';
+                validationEl.className = 'validation-message invalid-message';
+                document.getElementById('confirmPassword').classList.add('invalid');
+                document.getElementById('confirmPassword').classList.remove('valid');
+            }
+        }
+        
+        // Validate email
+        function validateEmail() {
+            const email = document.getElementById('email').value;
+            const validationEl = document.getElementById('emailValidation');
+            
+            if (!email) {
+                validationEl.innerHTML = '';
+                validationEl.className = 'validation-message';
+                return;
+            }
+            
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (emailRegex.test(email)) {
+                validationEl.innerHTML = '<i class="fas fa-check-circle"></i> Valid email format';
+                validationEl.className = 'validation-message valid-message';
+                document.getElementById('email').classList.add('valid');
+                document.getElementById('email').classList.remove('invalid');
+            } else {
+                validationEl.innerHTML = '<i class="fas fa-times-circle"></i> Invalid email format';
+                validationEl.className = 'validation-message invalid-message';
+                document.getElementById('email').classList.add('invalid');
+                document.getElementById('email').classList.remove('valid');
+            }
+        }
+        
+        // Check username availability
+        function checkUsernameAvailability() {
+            const username = document.getElementById('username').value;
+            const validationEl = document.getElementById('usernameValidation');
+            
+            if (!username) {
+                validationEl.innerHTML = '';
+                validationEl.className = 'validation-message';
+                return;
+            }
+            
+            if (username.length < 3) {
+                validationEl.innerHTML = '<i class="fas fa-times-circle"></i> Username must be at least 3 characters';
+                validationEl.className = 'validation-message invalid-message';
+                document.getElementById('username').classList.add('invalid');
+                document.getElementById('username').classList.remove('valid');
+                return;
+            }
+            
+            // Check if username already exists
+            const users = JSON.parse(localStorage.getItem('users')) || [
+                { username: "admin", password: "123", role: "admin" },
+                { username: "user", password: "pass", role: "user" }
+            ];
+            
+            const userExists = users.some(user => user.username.toLowerCase() === username.toLowerCase());
+            
+            if (userExists) {
+                validationEl.innerHTML = '<i class="fas fa-times-circle"></i> Username already taken';
+                validationEl.className = 'validation-message invalid-message';
+                document.getElementById('username').classList.add('invalid');
+                document.getElementById('username').classList.remove('valid');
+            } else {
+                validationEl.innerHTML = '<i class="fas fa-check-circle"></i> Username available';
+                validationEl.className = 'validation-message valid-message';
+                document.getElementById('username').classList.add('valid');
+                document.getElementById('username').classList.remove('invalid');
+            }
+        }
+        
+        // Main registration function
+        function register() {
+            // Get form values
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const referralCode = document.getElementById('referralCode').value.trim();
+            const termsAccepted = document.getElementById('terms').checked;
+            
+            // Validation
+            if (!firstName || !lastName || !username || !email || !password || !confirmPassword) {
+                showToast('Please fill all required fields', 'error');
+                return;
+            }
+            
+            if (!termsAccepted) {
+                showToast('You must accept the terms and conditions', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            // Check username availability
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userExists = users.some(user => user.username.toLowerCase() === username.toLowerCase());
+            
+            if (userExists) {
+                showToast('Username already taken. Please choose another', 'error');
+                return;
+            }
+            
+            // Show loading
+            const registerBtn = document.getElementById('registerBtn');
+            const originalText = registerBtn.innerHTML;
+            registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            registerBtn.disabled = true;
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Create new user object
+                const newUser = {
+                    id: Date.now(),
+                    username: username,
+                    password: password,
+                    email: email,
+                    firstName: firstName,
+                    lastName: lastName,
+                    fullName: `${firstName} ${lastName}`,
+                    role: 'user',
+                    coins: referralCode ? 200 : 100, // 100 bonus + 100 referral bonus
+                    referrals: [],
+                    referralCode: generateReferralCode(username),
+                    joined: new Date().toISOString(),
+                    lastLogin: null,
+                    settings: {
+                        emailNotifications: true,
+                        theme: 'dark'
+                    }
+                };
+                
+                // Add to users array
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Process referral if exists
+                if (referralCode) {
+                    processReferral(referralCode, username);
+                }
+                
+                // Auto login the user
+                localStorage.setItem('loggedIn', 'true');
+                localStorage.setItem('userRole', 'user');
+                localStorage.setItem('username', username);
+                localStorage.setItem('userName', `${firstName} ${lastName}`);
+                localStorage.setItem('userCoins', newUser.coins.toString());
+                localStorage.setItem('justRegistered', 'true');
+                
+                // Save registration activity
+                const activityLogs = JSON.parse(localStorage.getItem('activityLogs')) || [];
+                activityLogs.push({
+                    username: username,
+                    action: 'REGISTER',
+                    details: 'New account created',
+                    timestamp: new Date().toISOString(),
+                    ip: 'N/A'
+                });
+                localStorage.setItem('activityLogs', JSON.stringify(activityLogs));
+                
+                // Show success message
+                showToast(`Account created successfully! Welcome ${firstName}`, 'success');
+                
+                // Redirect to dashboard
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+                
+            }, 1500);
+        }
+        
+        // Generate referral code for new user
+        function generateReferralCode(username) {
+            const prefix = username.substring(0, 3).toUpperCase();
+            const random = Math.random().toString(36).substring(2, 6).toUpperCase();
+            return `${prefix}${random}`;
+        }
+        
+        // Process referral code
+        function processReferral(referralCode, newUsername) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Find user who owns the referral code
+            const referrer = users.find(user => 
+                user.referralCode && user.referralCode === referralCode
+            );
+            
+            if (referrer) {
+                // Add referral to referrer's list
+                if (!referrer.referrals) referrer.referrals = [];
+                referrer.referrals.push({
+                    referredUser: newUsername,
+                    date: new Date().toISOString(),
+                    status: 'pending'
+                });
+                
+                // Give referrer bonus coins
+                referrer.coins = (referrer.coins || 0) + 50;
+                
+                // Update users in localStorage
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Update affiliate data
+                const affiliateData = JSON.parse(localStorage.getItem('affiliateData')) || { leaderboard: [] };
+                const leaderboardEntry = affiliateData.leaderboard.find(entry => entry.username === referrer.username);
+                
+                if (leaderboardEntry) {
+                    leaderboardEntry.referrals = (leaderboardEntry.referrals || 0) + 1;
+                    leaderboardEntry.coins = (leaderboardEntry.coins || 0) + 50;
+                } else {
+                    affiliateData.leaderboard.push({
+                        username: referrer.username,
+                        referrals: 1,
+                        coins: 50
+                    });
+                }
+                
+                localStorage.setItem('affiliateData', JSON.stringify(affiliateData));
+                
+                // Show notification
+                setTimeout(() => {
+                    showToast(`Referral bonus applied! You earned 100 extra coins`, 'info');
+                }, 1000);
+            }
+        }
+        
+        // Show terms modal
+        function showTerms() {
+            alert('Terms of Service:\n\n1. You must be at least 18 years old to use our services.\n2. All transactions are final and non-refundable.\n3. You are responsible for maintaining account security.\n4. We reserve the right to terminate accounts for violations.\n5. All activities are logged for security purposes.');
+        }
+        
+        // Show privacy policy
+        function showPrivacy() {
+            alert('Privacy Policy:\n\n1. We collect only necessary information for account creation.\n2. Your data is encrypted and stored securely.\n3. We do not share your personal information with third parties.\n4. Activity logs are maintained for security monitoring.\n5. You can request account deletion at any time.');
+        }
+        
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            // Remove existing toasts
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+        
+        // Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                register();
+            }
+        });
+        
+        // Check if already logged in
+        window.addEventListener('load', function() {
+            if (localStorage.getItem('loggedIn') === 'true') {
+                showToast('You are already logged in', 'info');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXV | Secure Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Login page specific styles */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(5, 11, 16, 0.9), rgba(0, 31, 63, 0.9));
+            padding: 20px;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .login-box {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+        
+        .login-logo {
+            margin-bottom: 30px;
+        }
+        
+        .login-logo i {
+            font-size: 4rem;
+            color: var(--p);
+            filter: drop-shadow(0 0 15px var(--p));
+        }
+        
+        .login-title {
+            color: var(--p);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .login-subtitle {
+            color: #8a9ba8;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #9adfff;
+            font-weight: 500;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--p);
+        }
+        
+        .input-with-icon input {
+            padding-left: 45px;
+            width: 100%;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .remember-me input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--p);
+        }
+        
+        .forgot-password {
+            color: var(--p);
+            text-decoration: none;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .login-btn i {
+            animation: none;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: #8a9ba8;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .divider span {
+            padding: 0 15px;
+            font-size: 0.9rem;
+        }
+        
+        .demo-credentials {
+            background: rgba(0, 207, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+            border: 1px solid rgba(0, 207, 255, 0.3);
+        }
+        
+        .demo-credentials h4 {
+            color: var(--p);
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .credential-item {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .credential-role {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 3px;
+        }
+        
+        .register-link {
+            margin-top: 25px;
+            color: #8a9ba8;
+            font-size: 0.95rem;
+        }
+        
+        .register-link a {
+            color: var(--p);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .security-note {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: #8a9ba8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: var(--p);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .back-home:hover {
+            color: #9adfff;
+        }
+        
+        @media (max-width: 768px) {
+            .login-box {
+                padding: 30px 20px;
+            }
+            
+            .login-title {
+                font-size: 1.8rem;
+            }
+            
+            .remember-forgot {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .back-home {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+                justify-content: center;
+            }
+            
+            body {
+                padding-top: 40px;
+            }
+        }
+        
+        /* Loading animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Home Link -->
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-box">
+            <!-- Logo -->
+            <div class="login-logo">
+                <i class="fas fa-vault"></i>
+            </div>
+            
+            <!-- Title -->
+            <h1 class="login-title">IDENTITY REQUIRED</h1>
+            <p class="login-subtitle">Enter your credentials to access the vault</p>
+            
+            <!-- Login Form -->
+            <form id="loginForm" onsubmit="return false;">
+                <!-- Username -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user-circle"></i>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            class="dark-input" 
+                            placeholder="Enter your username"
+                            required
+                            autocomplete="username"
+                        >
+                    </div>
+                </div>
+                
+                <!-- Password -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-key"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="dark-input" 
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                        >
+                    </div>
+                </div>
+                
+                <!-- Remember Me & Forgot Password -->
+                <div class="remember-forgot">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="forgotPassword()">
+                        Forgot Password?
+                    </a>
+                </div>
+                
+                <!-- Login Button -->
+                <button type="button" class="btn btn-primary login-btn" onclick="login()" id="loginBtn">
+                    <i class="fas fa-fingerprint"></i> AUTHORIZE ACCESS
+                </button>
+                
+                <!-- Divider -->
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+                
+                <!-- Demo Credentials -->
+                <div class="demo-credentials">
+                    <h4>
+                        <i class="fas fa-info-circle"></i> Demo Credentials
+                    </h4>
+                    <div class="credential-item">
+                        <strong>Admin:</strong> admin / 123
+                        <div class="credential-role">Full Admin Access</div>
+                    </div>
+                    <div class="credential-item">
+                        <strong>User:</strong> user / pass
+                        <div class="credential-role">Regular User Access</div>
+                    </div>
+                </div>
+                
+                <!-- Register Link -->
+                <p class="register-link">
+                    Don't have an account? 
+                    <a href="register.html">Create one now</a>
+                </p>
+                
+                <!-- Security Note -->
+                <div class="security-note">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secured by BXV Encryption • All activities are logged</span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script>
+        // Auto-fill demo credentials
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user wants to auto-fill
+            const rememberMe = localStorage.getItem('rememberMe') === 'true';
+            const savedUsername = localStorage.getItem('savedUsername');
+            
+            if (rememberMe && savedUsername) {
+                document.getElementById('username').value = savedUsername;
+                document.getElementById('rememberMe').checked = true;
+            } else {
+                // Auto-fill demo credentials for testing
+                document.getElementById('username').value = 'admin';
+                document.getElementById('password').value = '123';
+            }
+            
+            // Set focus to password field
+            document.getElementById('password').focus();
+        });
+        
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const rememberMe = document.getElementById('rememberMe').checked;
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Validation
+            if (!username || !password) {
+                showToast('Please enter both username and password', 'error');
+                return;
+            }
+            
+            // Save remember me preference
+            if (rememberMe) {
+                localStorage.setItem('rememberMe', 'true');
+                localStorage.setItem('savedUsername', username);
+            } else {
+                localStorage.removeItem('rememberMe');
+                localStorage.removeItem('savedUsername');
+            }
+            
+            // Show loading
+            const originalText = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+            loginBtn.disabled = true;
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Get users from localStorage
+                const users = JSON.parse(localStorage.getItem('users')) || [
+                    { username: "admin", password: "123", role: "admin", name: "Administrator" },
+                    { username: "user", password: "pass", role: "user", name: "VIP Member" }
+                ];
+                
+                // Find user
+                const user = users.find(u => u.username === username && u.password === password);
+                
+                if (user) {
+                    // Save session
+                    localStorage.setItem('loggedIn', 'true');
+                    localStorage.setItem('userRole', user.role);
+                    localStorage.setItem('username', user.username);
+                    localStorage.setItem('userName', user.name || user.username);
+                    localStorage.setItem('justLoggedIn', 'true');
+                    
+                    // Save login activity
+                    const activityLogs = JSON.parse(localStorage.getItem('activityLogs')) || [];
+                    activityLogs.push({
+                        username: user.username,
+                        action: 'LOGIN',
+                        details: 'Successful login',
+                        timestamp: new Date().toISOString(),
+                        ip: 'N/A'
+                    });
+                    localStorage.setItem('activityLogs', JSON.stringify(activityLogs));
+                    
+                    // Show success
+                    showToast(`Access granted! Welcome ${user.name || user.username}`, 'success');
+                    
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                    
+                } else {
+                    // Invalid credentials
+                    showToast('Invalid username or password', 'error');
+                    loginBtn.innerHTML = originalText;
+                    loginBtn.disabled = false;
+                    
+                    // Log failed attempt
+                    const failedLogs = JSON.parse(localStorage.getItem('failedLogins')) || [];
+                    failedLogs.push({
+                        username: username,
+                        timestamp: new Date().toISOString(),
+                        ip: 'N/A'
+                    });
+                    localStorage.setItem('failedLogins', JSON.stringify(failedLogs));
+                }
+            }, 1000);
+        }
+        
+        // Forgot password function
+        function forgotPassword() {
+            const username = document.getElementById('username').value.trim();
+            
+            if (!username) {
+                showToast('Please enter your username first', 'info');
+                document.getElementById('username').focus();
+                return;
+            }
+            
+            // In a real app, this would send a reset email
+            showToast(`Password reset instructions would be sent to ${username}`, 'info');
+        }
+        
+        // Enter key to login
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+        
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            // Remove existing toasts
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+        
+        // Check if already logged in
+        window.addEventListener('load', function() {
+            if (localStorage.getItem('loggedIn') === 'true') {
+                showToast('You are already logged in', 'info');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

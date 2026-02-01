@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXV | Premium Digital Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional CSS for index.html only */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--p);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--card);
+            min-width: 200px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1000;
+            margin-top: 10px;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            margin: 0;
+        }
+        
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-menu a:hover {
+            background: rgba(0,207,255,0.1);
+            color: var(--p);
+        }
+        
+        .user-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .cart-icon {
+            position: relative;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg);
+                padding: 20px;
+                border-top: 1px solid var(--border);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            }
+            
+            nav.mobile-active {
+                display: flex;
+            }
+            
+            nav a {
+                margin: 10px 0;
+                padding: 10px;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            .nav-user {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        /* Toast Styles */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,207,255,0.9);
+            color: #001018;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 3000;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .toast-success { background: rgba(0,255,136,0.9); }
+        .toast-error { background: rgba(255,68,68,0.9); }
+        .toast-info { background: rgba(0,207,255,0.9); }
+        
+        /* Countdown Timer */
+        .countdown-banner {
+            background: linear-gradient(135deg, rgba(0,207,255,0.1), rgba(138,63,252,0.1));
+            border: 1px solid var(--p);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 600px;
+            text-align: center;
+        }
+        
+        .countdown-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--p);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .time-unit {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+            border: 1px solid var(--border);
+        }
+        
+        .time-unit span {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--p);
+            display: block;
+            line-height: 1;
+        }
+        
+        .time-unit small {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        /* Featured Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .product-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--p);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .product-image {
+            height: 150px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--p);
+            opacity: 0.5;
+        }
+        
+        .product-category {
+            color: var(--p);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--p);
+            margin: 15px 0;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        /* Counter Animation */
+        .counter {
+            display: inline-block;
+        }
+        
+        @keyframes countUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Pulse Animation */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Leaderboard */
+        .leaderboard-preview {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            margin-top: 30px;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+        
+        .rank {
+            width: 40px;
+            height: 40px;
+            background: var(--p);
+            color: #001018;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .leaderboard-item:nth-child(2) .rank {
+            background: silver;
+        }
+        
+        .leaderboard-item:nth-child(3) .rank {
+            background: #cd7f32;
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-info strong {
+            display: block;
+            font-size: 1.1rem;
+        }
+        
+        .user-info small {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        .reward {
+            background: rgba(0,207,255,0.1);
+            color: var(--p);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-vault" style="font-size: 32px; color: #00cfff;"></i>
+            <b>BERLIN X VAULT</b>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav id="mainNav">
+            <a href="store.html"><i class="fas fa-store"></i> Store</a>
+            <a href="wishlist.html" class="cart-icon">
+                <i class="fas fa-heart"></i>
+                <span id="wishlistCount" class="cart-badge" style="display: none;">0</span>
+            </a>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount" class="cart-badge" style="display: none;">0</span>
+            </a>
+            <div class="nav-user" id="navUser">
+                <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1><span class="gradient-text">ENTER THE VAULT</span></h1>
+            <p class="subtitle">Premium Digital Services & Exclusive Tools</p>
+            <p class="desc">Access verified assets, discord services, and digital tools in our secure marketplace.</p>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown-banner">
+                <div class="countdown-header">
+                    <i class="fas fa-bolt"></i> FLASH SALE
+                </div>
+                <div class="countdown-timer" id="flashSaleTimer">
+                    <div class="time-unit">
+                        <span id="days">03</span>
+                        <small>DAYS</small>
+                    </div>
+                    <div class="time-unit">
+                        <span id="hours">12</span>
+                        <small>HOURS</small>
+                    </div>
+                    <div class="time-unit">
+                        <span id="minutes">45</span>
+                        <small>MINUTES</small>
+                    </div>
+                    <div class="time-unit">
+                        <span id="seconds">30</span>
+                        <small>SECONDS</small>
+                    </div>
+                </div>
+                <p class="countdown-text">Limited time offers on premium products!</p>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="store.html" class="btn btn-primary pulse"><i class="fas fa-shopping-cart"></i> Browse Store</a>
+                <a href="register.html" class="btn btn-secondary"><i class="fas fa-user-plus"></i> Join Free</a>
+            </div>
+        </div>
+        
+        <div class="hero-stats">
+            <div class="stat-card">
+                <h3><span class="counter" data-target="500">0</span>+</h3>
+                <p>Products Sold</p>
+            </div>
+            <div class="stat-card">
+                <h3>100%</h3>
+                <p>Secure Transactions</p>
+            </div>
+            <div class="stat-card">
+                <h3>24/7</h3>
+                <p>Support</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="activeUsers">0</h3>
+                <p>Active Users</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="features">
+        <h2><i class="fas fa-bolt"></i> Flash Sale Products</h2>
+        <div class="products-grid" id="featuredProducts">
+            <!-- Products will be loaded by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Referral Leaderboard Preview -->
+    <section style="padding: 80px 5%; background: rgba(0,207,255,0.05);">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="text-align: center; color: var(--p); margin-bottom: 40px;">
+                <i class="fas fa-trophy"></i> Top Referrers This Month
+            </h2>
+            
+            <div class="leaderboard-preview" id="leaderboardPreview">
+                <!-- Leaderboard will be loaded by JavaScript -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="affiliate.html" class="btn">
+                    <i class="fas fa-chart-line"></i> View Full Leaderboard
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discord Float -->
+    <a href="https://discord.gg/Uyqv4fjxjM" class="discord-float" target="_blank">
+        <i class="fab fa-discord"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p>BXV © 2024 | Secure Digital Marketplace</p>
+        <p class="footer-links">
+            <a href="store.html">Store</a> • 
+            <a href="affiliate.html">Affiliate</a> • 
+            <a href="login.html">Login</a> • 
+            <a href="https://discord.gg/Uyqv4fjxjM" target="_blank">Discord</a>
+        </p>
+        <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.6;">
+            <i class="fas fa-shield-alt"></i> Activity logged for security
+        </p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize data if not exists
+        function initializeData() {
+            // Initialize products if not exists
+            if (!localStorage.getItem('products')) {
+                const defaultProducts = [
+                    { 
+                        id: 1, 
+                        name: "Discord Nitro 1 Year", 
+                        cat: "discord", 
+                        stock: "In Stock", 
+                        price: "$49.99",
+                        description: "Full 1-year Discord Nitro subscription with all perks.",
+                        rating: 4.8
+                    },
+                    { 
+                        id: 2, 
+                        name: "VPN Lifetime Access", 
+                        cat: "tools", 
+                        stock: "Limited", 
+                        price: "$149.99",
+                        description: "Lifetime access to premium VPN service.",
+                        rating: 4.5
+                    },
+                    { 
+                        id: 3, 
+                        name: "Premium Bot Setup", 
+                        cat: "discord", 
+                        stock: "In Stock", 
+                        price: "$99.99",
+                        description: "Custom Discord bot with premium features setup.",
+                        rating: 4.9
+                    },
+                    { 
+                        id: 4, 
+                        name: "SEO Toolkit Pro", 
+                        cat: "tools", 
+                        stock: "Limited", 
+                        price: "$79.99",
+                        description: "Complete SEO optimization toolkit for websites.",
+                        rating: 4.3
+                    }
+                ];
+                localStorage.setItem('products', JSON.stringify(defaultProducts));
+            }
+            
+            // Initialize users if not exists
+            if (!localStorage.getItem('users')) {
+                const defaultUsers = [
+                    { 
+                        username: "admin", 
+                        password: "123", 
+                        role: "admin", 
+                        name: "Administrator",
+                        email: "admin@bxv.com",
+                        coins: 1000,
+                        joined: new Date().toISOString(),
+                        referrals: []
+                    },
+                    { 
+                        username: "user", 
+                        password: "pass", 
+                        role: "user", 
+                        name: "VIP Member",
+                        email: "user@example.com",
+                        coins: 500,
+                        joined: new Date().toISOString(),
+                        referrals: []
+                    }
+                ];
+                localStorage.setItem('users', JSON.stringify(defaultUsers));
+            }
+            
+            // Initialize cart if not exists
+            if (!localStorage.getItem('cart')) {
+                localStorage.setItem('cart', JSON.stringify([]));
+            }
+            
+            // Initialize wishlist if not exists
+            if (!localStorage.getItem('wishlist')) {
+                localStorage.setItem('wishlist', JSON.stringify([]));
+            }
+            
+            // Initialize affiliate data if not exists
+            if (!localStorage.getItem('affiliateData')) {
+                localStorage.setItem('affiliateData', JSON.stringify({
+                    referrals: [],
+                    leaderboard: []
+                }));
+            }
+        }
+        
+        // Toast notification function
+        function showToast(message, type = "info") {
+            // Remove existing toasts
+            const existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+        
+        // Countdown timer
+        function startCountdown() {
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            
+            // Set end time (3 days from now)
+            const endTime = new Date();
+            endTime.setDate(endTime.getDate() + 3);
+            
+            function updateTimer() {
+                const now = new Date();
+                const diff = endTime - now;
+                
+                if (diff <= 0) {
+                    daysEl.textContent = '00';
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    return;
+                }
+                
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                daysEl.textContent = days.toString().padStart(2, '0');
+                hoursEl.textContent = hours.toString().padStart(2, '0');
+                minutesEl.textContent = minutes.toString().padStart(2, '0');
+                secondsEl.textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+        
+        // Load featured products
+        function loadFeaturedProducts() {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const featured = products.slice(0, 4); // First 4 products
+            
+            const container = document.getElementById('featuredProducts');
+            if (!container) return;
+            
+            container.innerHTML = featured.map(product => `
+                <div class="product-card">
+                    ${product.stock === 'Limited' ? 
+                        `<div style="position: absolute; top: 15px; left: 15px; background: rgba(255, 170, 0, 0.2); color: var(--warning); padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; border: 1px solid var(--warning);">
+                            <i class="fas fa-exclamation-triangle"></i> Only 3 left!
+                        </div>` : ''}
+                    
+                    <div class="product-image">
+                        <i class="fas fa-${product.cat === 'discord' ? 'robot' : 'toolbox'}"></i>
+                    </div>
+                    
+                    <div class="product-category">${product.cat.toUpperCase()}</div>
+                    <h3 style="margin: 10px 0; font-size: 1.3rem;">${product.name}</h3>
+                    
+                    <div style="display: flex; align-items: center; margin: 10px 0;">
+                        <div class="stars" style="color: #ffaa00;">
+                            ${'<i class="fas fa-star"></i>'.repeat(Math.floor(product.rating || 4))}
+                            ${product.rating % 1 >= 0.5 ? '<i class="fas fa-star-half-alt"></i>' : ''}
+                        </div>
+                        <span style="margin-left: 10px; font-size: 0.9rem; opacity: 0.8;">${product.rating || '4.0'}/5</span>
+                    </div>
+                    
+                    <div class="product-price">${product.price}</div>
+                    
+                    <div class="product-actions">
+                        <button class="btn btn-sm" onclick="addToWishlist(${product.id})">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Add to cart function
+        function addToCart(productId) {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) {
+                showToast('Product not found', 'error');
+                return;
+            }
+            
+            // Check if already in cart
+            const alreadyInCart = cart.some(item => item.id === productId);
+            if (alreadyInCart) {
+                showToast('Product already in cart', 'info');
+                return;
+            }
+            
+            // Add to cart
+            cart.push({
+                ...product,
+                quantity: 1
+            });
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`${product.name} added to cart!`, 'success');
+            
+            // Update user activity
+            const username = localStorage.getItem('username');
+            if (username) {
+                updateUserActivity(username, 'ADD_TO_CART', product.name);
+            }
+        }
+        
+        // Add to wishlist function
+        function addToWishlist(productId) {
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            const product = products.find(p => p.id === productId);
+            if (!product) {
+                showToast('Product not found', 'error');
+                return;
+            }
+            
+            // Check if already in wishlist
+            const alreadyInWishlist = wishlist.some(item => item.id === productId);
+            if (alreadyInWishlist) {
+                showToast('Product already in wishlist', 'info');
+                return;
+            }
+            
+            // Add to wishlist
+            wishlist.push(product);
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            updateWishlistCount();
+            showToast(`${product.name} added to wishlist!`, 'success');
+        }
+        
+        // Update cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = document.getElementById('cartCount');
+            
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+                cartCount.style.display = cart.length > 0 ? 'flex' : 'none';
+            }
+        }
+        
+        // Update wishlist count
+        function updateWishlistCount() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const wishlistCount = document.getElementById('wishlistCount');
+            
+            if (wishlistCount) {
+                wishlistCount.textContent = wishlist.length;
+                wishlistCount.style.display = wishlist.length > 0 ? 'flex' : 'none';
+            }
+        }
+        
+        // Update navigation based on login status
+        function updateNavUser() {
+            const navUser = document.getElementById('navUser');
+            const loggedIn = localStorage.getItem('loggedIn');
+            const username = localStorage.getItem('username');
+            
+            if (loggedIn && username) {
+                navUser.innerHTML = `
+                    <div class="user-dropdown">
+                        <a href="profile.html" class="user-name" style="color: var(--p);">
+                            <i class="fas fa-user-circle"></i> ${username}
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="affiliate.html"><i class="fas fa-coins"></i> Affiliate</a>
+                            <a onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                `;
+            } else {
+                navUser.innerHTML = `
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html" class="btn btn-sm" style="margin-left: 10px;">Sign Up</a>
+                `;
+            }
+        }
+        
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('mobile-active');
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            localStorage.removeItem('userRole');
+            showToast('Logged out successfully', 'info');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+        
+        // Update user activity
+        function updateUserActivity(username, action, details) {
+            const activityLogs = JSON.parse(localStorage.getItem('activityLogs')) || [];
+            activityLogs.push({
+                username: username,
+                action: action,
+                details: details,
+                timestamp: new Date().toISOString(),
+                ip: 'N/A' // In real app, get from server
+            });
+            
+            // Keep only last 100 activities
+            if (activityLogs.length > 100) {
+                activityLogs.shift();
+            }
+            
+            localStorage.setItem('activityLogs', JSON.stringify(activityLogs));
+        }
+        
+        // Load leaderboard
+        function loadLeaderboard() {
+            const affiliateData = JSON.parse(localStorage.getItem('affiliateData')) || { leaderboard: [] };
+            const container = document.getElementById('leaderboardPreview');
+            
+            if (!container) return;
+            
+            // If no leaderboard data, create sample
+            if (affiliateData.leaderboard.length === 0) {
+                affiliateData.leaderboard = [
+                    { username: 'pro_gamer', referrals: 42, coins: 4200 },
+                    { username: 'digital_ninja', referrals: 35, coins: 3500 },
+                    { username: 'tech_wizard', referrals: 28, coins: 2800 }
+                ];
+                localStorage.setItem('affiliateData', JSON.stringify(affiliateData));
+            }
+            
+            container.innerHTML = affiliateData.leaderboard.slice(0, 3).map((user, index) => `
+                <div class="leaderboard-item">
+                    <span class="rank">${index + 1}</span>
+                    <div class="user-info">
+                        <strong>@${user.username}</strong>
+                        <small>${user.referrals} referrals</small>
+                    </div>
+                    <span class="reward">${user.coins.toLocaleString()} coins</span>
+                </div>
+            `).join('');
+        }
+        
+        // Update active users count
+        function updateActiveUsers() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            document.getElementById('activeUsers').textContent = users.length;
+        }
+        
+        // Counter animation
+        function animateCounter() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.innerText = Math.ceil(current);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+        
+        // Initialize everything on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize data
+            initializeData();
+            
+            // Update UI
+            updateNavUser();
+            updateCartCount();
+            updateWishlistCount();
+            
+            // Start features
+            startCountdown();
+            loadFeaturedProducts();
+            loadLeaderboard();
+            updateActiveUsers();
+            animateCounter();
+            
+            // Show welcome message if just logged in
+            const justLoggedIn = localStorage.getItem('justLoggedIn');
+            if (justLoggedIn) {
+                const username = localStorage.getItem('username');
+                showToast(`Welcome back, ${username}!`, 'success');
+                localStorage.removeItem('justLoggedIn');
+            }
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdowns = document.querySelectorAll('.user-dropdown');
+            dropdowns.forEach(dropdown => {
+                if (!dropdown.contains(event.target)) {
+                    const menu = dropdown.querySelector('.dropdown-menu');
+                    if (menu) menu.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
